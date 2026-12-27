@@ -208,15 +208,9 @@
     <a class="brand" href="#top" aria-label="Bryan Cook — back to top">
       <span>Bryan Cook<small>web dev hobbyist</small></span>
     </a>
-    <nav aria-label="Sections" style="display:flex;align-items:center;gap:14px">
-      <details style="position:relative">
-        <summary aria-label="More links" title="More links" style="cursor:pointer;list-style:none;font-size:1.35rem;line-height:1">🔗</summary>
-        <div style="position:absolute;right:0;top:130%;min-width:210px;padding:12px;border-radius:14px;background:#17102a;box-shadow:0 14px 34px rgba(0,0,0,.45);display:grid;gap:10px;z-index:30">
-          <a href="#viewer">3D Model Viewer</a>
-          <a href="https://johnschubert.com" target="_blank" rel="noopener">johnschubert.com ↗</a>
-          <a href="https://github.com/bryancook94" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-      </details>
+    <nav aria-label="Sections" style="display:flex;align-items:center;gap:18px">
+      <a href="#viewer" aria-label="3D Model Viewer" title="3D Model Viewer" style="font-size:1.45rem;text-decoration:none">🧊</a>
+      <a href="https://johnschubert.com" target="_blank" rel="noopener" aria-label="johnschubert.com" title="johnschubert.com" style="font-size:1.45rem;text-decoration:none">🌐</a>
       <a href="https://www.instagram.com/cookbryan94/" target="_blank" rel="noopener" aria-label="Bryan Cook on Instagram" title="Instagram" style="display:inline-flex">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg>
       </a>
@@ -242,6 +236,14 @@
 
     </div>
   </div>
+
+  <section class="wrap" aria-label="Explore">
+    <div style="display:grid;gap:14px">
+      <a href="#viewer" style="display:flex;gap:16px;align-items:center;padding:20px;border-radius:20px;background:rgba(255,255,255,.05);color:inherit;text-decoration:none"><span style="font-size:1.8rem">🧊</span><span><b>3D Model Viewer</b><br><span>GLB, glTF, OBJ &amp; STL in your browser</span></span></a>
+      <a href="#code-heading" style="display:flex;gap:16px;align-items:center;padding:20px;border-radius:20px;background:rgba(255,255,255,.05);color:inherit;text-decoration:none"><span style="font-size:1.5rem;font-weight:700">&lt;/&gt;</span><span><b>const myLife</b><br><span>The introduction, in JavaScript</span></span></a>
+      <a href="https://www.instagram.com/cookbryan94/" target="_blank" rel="noopener" style="display:flex;gap:16px;align-items:center;padding:20px;border-radius:20px;background:rgba(255,255,255,.05);color:inherit;text-decoration:none"><span style="font-size:1.8rem">📷</span><span><b>Instagram ↗</b><br><span>@cookbryan94</span></span></a>
+    </div>
+  </section>
 
   <section class="wrap" aria-labelledby="code-heading">
     <h2 id="code-heading"><span aria-hidden="true">&lt;/&gt;</span> const myLife</h2>
@@ -271,45 +273,11 @@
     </div>
   </section>
 
-  <section class="wrap" id="games" aria-labelledby="games-heading">
-    <h2 id="games-heading"><span aria-hidden="true">🎮</span> Games</h2>
-    <p class="sub">Small games built in the browser.</p>
-    <div class="grid" id="cardGrid">
-
-
-
-
-
-      <article class="card" data-kind="game">
-        <div class="card-media contain"><img src="images/darts3.png" alt="Darts Scorer showing a dartboard and two players' scores" loading="lazy"></div>
-        <div class="card-body">
-          <span class="tag">Game · Vanilla JS</span>
-          <h3>Darts Scorer</h3>
-          <p>My first vanilla project, to help me keep score when I play at home. Try the advanced game in the settings!</p>
-          <p class="tech">JavaScript · CSS</p>
-          <a class="card-link" href="https://iambryancook.info/games/darts.html" target="_blank" rel="noopener">Play Darts Scorer ↗</a>
-        </div>
-      </article>
-
-      <article class="card" data-kind="game">
-        <div class="card-media top"><img src="images/4inarow.png" alt="4-in-a-row game board with red and yellow counters" loading="lazy"></div>
-        <div class="card-body">
-          <span class="tag">Game · React</span>
-          <h3>4 In A Row</h3>
-          <p>My first React project. A lot of mistakes were made! In the future I might make this multiplayer and scale up the victory length.</p>
-          <p class="tech">React</p>
-          <a class="card-link" href="https://iambryancook.info/games/4inarow.html" target="_blank" rel="noopener">Play 4-in-a-row ↗</a>
-        </div>
-      </article>
-
-    </div>
-  </section>
 
 
     <div class="wrap">
       <footer>
         <span class="spacer">Bryan Cook · <span id="year"></span></span>
-        <a href="#games">Games</a>
         <a href="https://github.com/bryancook94/bryancook94.github.io" target="_blank" rel="noopener">Site source ↗</a>
       </footer>
     </div>
