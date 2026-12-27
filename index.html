@@ -263,13 +263,26 @@
     <h2 id="viewer-heading"><span style="display:inline-flex;vertical-align:-6px;color:#a3e635"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7 21 7.8v8.4l-9 5.1-9-5.1V7.8Z"/><path d="M3.2 7.9 12 13l8.8-5.1M12 13v8.2"/></svg></span> AI 3D Model Viewer</h2>
     <p class="sub">Open a GLB, glTF, OBJ or STL model in your browser — drag to rotate, scroll or pinch to zoom. Nothing is uploaded.</p>
     <div class="code-panel" style="padding:16px">
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
-        <label class="btn btn-lime" style="cursor:pointer">Open model<input id="modelFile" type="file" accept=".glb,.gltf,.obj,.stl" hidden></label>
-        <button class="btn btn-ghost" id="viewerSnapshot" type="button">Save snapshot</button>
-        <button class="btn btn-ghost" id="viewerVideo" type="button">Save video</button>
-        <span id="viewerStatus" role="status">Sample torus knot — drop a model file onto the viewer to replace it.</span>
-      </div>
       <div id="viewerMount" style="height:min(62vh,560px);border-radius:16px;overflow:hidden;background:#0a0f0a"></div>
+      <h3 id="viewerName" style="margin:18px 0 2px">Sample model — torus knot</h3>
+      <p id="viewerStats" style="opacity:.75;margin:0 0 14px">1 mesh</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <button class="btn btn-lime" id="viewerSnapshot" type="button">Save snapshot</button>
+        <button class="btn btn-lime" id="viewerVideo" type="button">Save video</button>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <label class="btn btn-lime" style="cursor:pointer">Open model…<input id="modelFile" type="file" accept=".glb,.gltf,.obj,.stl" hidden></label>
+        <button class="btn btn-ghost" id="viewerSample" type="button">Sample model</button>
+        <button class="btn btn-ghost" id="viewerReset" type="button">Reset view</button>
+      </div>
+      <label style="display:flex;justify-content:center;align-items:center;gap:16px;padding:14px;border:1px solid rgba(255,255,255,.18);border-radius:999px;margin-bottom:12px">Model colour <input id="modelColour" type="color" value="#2ee66b" style="width:64px;height:34px;border:0;background:none;cursor:pointer"></label>
+      <label style="display:flex;justify-content:center;align-items:center;gap:16px;padding:14px;border:1px solid rgba(255,255,255,.18);border-radius:999px;margin-bottom:14px">Background <input id="viewerBackground" type="color" value="#0a0f0a" style="width:64px;height:34px;border:0;background:none;cursor:pointer"></label>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <button class="btn btn-ghost" id="viewerRotate" type="button" aria-pressed="false">Auto-rotate</button>
+        <button class="btn btn-ghost" id="viewerWireframe" type="button" aria-pressed="false">Wireframe</button>
+        <button class="btn btn-lime" id="viewerGrid" type="button" aria-pressed="true">Floor grid</button>
+      </div>
+      <p id="viewerStatus" role="status" style="opacity:.8">Models are rendered locally in your browser with Three.js — nothing is uploaded. A single self-contained .glb works best; glTF files that reference external .bin or texture files may not load.</p>
     </div>
   </section>
 
@@ -380,19 +393,32 @@ const camera=new THREE.PerspectiveCamera(45,1,0.1,1000); camera.position.set(3.2
 const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true;
 scene.add(new THREE.HemisphereLight(0xffffff,0x1a331a,1.6));
 const key=new THREE.DirectionalLight(0xffffff,2.2); key.position.set(4,6,5); scene.add(key);
-scene.add(new THREE.GridHelper(8,16,0x2ee66b,0x1d3a24));
+const grid=new THREE.GridHelper(8,16,0x2ee66b,0x1d3a24); scene.add(grid);
 let model=new THREE.Mesh(new THREE.TorusKnotGeometry(1,0.32,180,28),new THREE.MeshStandardMaterial({color:0x2ee66b,roughness:0.35,metalness:0.15}));
-scene.add(model);
+scene.add(model); updateStats('Sample model — torus knot');
 function resize(){const w=mount.clientWidth,h=mount.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
 addEventListener('resize',resize); resize();
 renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
+
+function updateStats(name){let meshes=0,tris=0;model.traverse(o=>{if(o.isMesh){meshes++;const g=o.geometry;tris+=(g.index?g.index.count:g.attributes.position.count)/3;}});
+ document.getElementById('viewerName').textContent=name;
+ document.getElementById('viewerStats').textContent=meshes+' mesh'+(meshes===1?'':'es')+' · '+Math.round(tris).toLocaleString('en-GB')+' triangles';}
+function applyColour(v){model.traverse(o=>{if(o.isMesh){o.material=o.material.clone();if(o.material.color)o.material.color.set(v);}});}
+function setToggle(btn,on){btn.setAttribute('aria-pressed',String(on));btn.classList.toggle('btn-lime',on);btn.classList.toggle('btn-ghost',!on);}
+document.getElementById('modelColour').addEventListener('input',e=>applyColour(e.target.value));
+document.getElementById('viewerBackground').addEventListener('input',e=>{scene.background.set(e.target.value);mount.style.background=e.target.value;});
+document.getElementById('viewerRotate').addEventListener('click',e=>{controls.autoRotate=!controls.autoRotate;controls.autoRotateSpeed=2;setToggle(e.currentTarget,controls.autoRotate);});
+document.getElementById('viewerWireframe').addEventListener('click',e=>{let on=e.currentTarget.getAttribute('aria-pressed')!=='true';model.traverse(o=>{if(o.isMesh)o.material.wireframe=on;});setToggle(e.currentTarget,on);});
+document.getElementById('viewerGrid').addEventListener('click',e=>{grid.visible=!grid.visible;setToggle(e.currentTarget,grid.visible);});
+document.getElementById('viewerReset').addEventListener('click',()=>frame(model));
+document.getElementById('viewerSample').addEventListener('click',()=>{scene.remove(model);model=new THREE.Mesh(new THREE.TorusKnotGeometry(1,0.32,180,28),new THREE.MeshStandardMaterial({color:document.getElementById('modelColour').value,roughness:0.35,metalness:0.15}));scene.add(model);frame(model);updateStats('Sample model — torus knot');});
 function frame(obj){const box=new THREE.Box3().setFromObject(obj),c=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3()).length()||2;obj.position.sub(c);camera.position.set(size*0.75,size*0.5,size*0.95);controls.target.set(0,0,0);controls.update();}
 async function load(file){const ext=file.name.split('.').pop().toLowerCase(),url=URL.createObjectURL(file);try{let obj;
  if(ext==='glb'||ext==='gltf') obj=(await new GLTFLoader().loadAsync(url)).scene;
  else if(ext==='obj') obj=await new OBJLoader().loadAsync(url);
  else if(ext==='stl'){const g=await new STLLoader().loadAsync(url);obj=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x2ee66b,roughness:0.4}));}
  else throw new Error('Use a GLB, glTF, OBJ or STL file.');
- scene.remove(model); model=obj; scene.add(model); frame(model); status.textContent=file.name;
+ scene.remove(model); model=obj; scene.add(model); frame(model); updateStats(file.name);
 }catch(e){status.textContent='Could not open that model: '+e.message;}finally{URL.revokeObjectURL(url);}}
 document.getElementById('modelFile').addEventListener('change',e=>{if(e.target.files[0])load(e.target.files[0]);});
 mount.addEventListener('dragover',e=>e.preventDefault());
