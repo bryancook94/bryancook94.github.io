@@ -1,158 +1,408 @@
-
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- https://www.iconfinder.com/search/?q=mysql -->
-  <!-- https://www.svgbackgrounds.com/?fbclid=IwAR0amrNaYApMtkMgh9_k6fvxAXOV-t0fMsGgGfd_B_kVnh6Gvjcka0dsn4w#rainbow-vortex -->
-  <title>Bryan Cook</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Bryan Cook — web dev hobbyist interested in 3D CAD modelling.">
+<link rel="icon" href="data:,">
+<title>Bryan Cook — Web Dev Hobbyist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4eef9; --bg2:#eadff5; --surface:#ffffff; --surface2:#f8f3fd;
+    --text:#2a1038; --muted:#5f4a73; --line:#ddd0ec;
+    --lime:#5da400; --lime-bright:#a8d81e; --orange:#d95d00; --coral:#c93a2e;
+    --plum:#3e0933; --code-bg:#21082b; --code-text:#f3eaff;
+    --shadow:0 18px 45px rgba(62,9,51,.16);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#160a1e; --bg2:#1f0d2b; --surface:#251233; --surface2:#2c1740;
+      --text:#f7f1ff; --muted:#cdb9de; --line:#42255c;
+      --lime:#b8e62e; --lime-bright:#c6f04a; --orange:#ff9d2e; --coral:#ff7a5c;
+      --code-bg:#10051a; --code-text:#f3eaff;
+      --shadow:0 18px 45px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:'Poppins',system-ui,sans-serif; font-weight:300; line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+  @media (max-width:560px){ .wrap{width:calc(100% - 32px)} }
 
-  <script type="text/javascript" src="./main.js"></script>
-  <link rel="stylesheet" href="./main.css">
-  <link rel="stylesheet" href="./mainmobile.css">
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:18px;padding:10px 0}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:600;letter-spacing:.01em;margin-right:auto;min-height:44px;white-space:nowrap}
+  .tri{width:30px;height:27px;flex:none;background:linear-gradient(160deg,var(--lime-bright),#5da400);clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .brand small{display:block;font-weight:300;color:var(--muted);font-size:.72rem;line-height:1.2}
+  .nav nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  .nav nav a{text-decoration:none;padding:10px 13px;border-radius:999px;font-size:.95rem;min-height:44px;display:inline-flex;align-items:center}
+  .nav nav a:hover{background:var(--surface2);color:var(--lime)}
+  @media (max-width:640px){ .brand small{display:none} .nav{gap:8px} .nav nav{flex-wrap:nowrap} .nav nav a{padding:10px 7px;font-size:.88rem} .nav nav a.nav-github{display:none} }
 
-  <link rel="stylesheet" href="https://highlightjs.org/static/demo/styles/atom-one-dark.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.1.0/highlight.min.js"></script>
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;background:var(--bg2)}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+    background:repeating-radial-gradient(circle at -12% -30%,
+      #210024 0 64px,#3e0933 64px 128px,#5e0f3d 128px 192px,#801843 192px 256px,
+      #a02644 256px 320px,#be3941 320px 384px,#d85239 384px 448px,#ed6e2d 448px 512px,
+      #f47d24 512px 576px,#fb8d17 576px 640px,#ff9d00 640px 704px);
+    -webkit-mask-image:linear-gradient(105deg,#000 0%,transparent 78%);
+            mask-image:linear-gradient(105deg,#000 0%,transparent 78%);
+  }
+  @media (prefers-color-scheme: light){ .hero::before{opacity:.28} }
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;padding:64px 0 54px}
+  @media (max-width:860px){ .hero-inner{grid-template-columns:1fr;padding:42px 0 40px;gap:30px} }
+  .hello{font-family:'JetBrains Mono',monospace;font-size:.9rem;color:var(--lime);margin:0 0 10px}
+  h1{font-size:clamp(2.7rem,7vw,4.6rem);line-height:1.04;margin:0;font-weight:700;letter-spacing:-.02em}
+  h1 .role{display:block;font-weight:300;font-style:italic;font-size:clamp(1.45rem,3.6vw,2.2rem);margin-top:12px;color:var(--muted)}
+  .lede{font-size:1.12rem;max-width:34rem;margin:22px 0 0}
+  .lede strong{font-weight:600}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;
+    padding:12px 22px;border-radius:999px;border:2px solid transparent;min-height:48px;
+  }
+  .btn-lime{background:linear-gradient(160deg,var(--lime-bright),#76b900);color:#1c2b00}
+  .btn-lime:hover{filter:brightness(1.07)}
+  .btn-ghost{border-color:var(--line);background:var(--surface);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+  .photo-card{position:relative;justify-self:center;width:min(420px,100%);aspect-ratio:1}
+  .photo-card img{width:100%;height:100%;border-radius:28px;object-fit:cover;object-position:32% center;box-shadow:var(--shadow);border:6px solid var(--surface)}
+  .photo-badge{
+    position:absolute;left:-14px;bottom:26px;background:var(--code-bg);color:#fff;
+    font-family:'JetBrains Mono',monospace;font-size:.82rem;padding:10px 14px;border-radius:14px;
+    box-shadow:var(--shadow);display:flex;align-items:center;gap:9px;
+  }
+  .photo-badge .tri{width:17px;height:15px}
+  @media (max-width:480px){ .photo-badge{left:10px} }
 
+  /* triangle trio — a nod to the original rotating menu */
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 0 52px;position:relative}
+  .trio a{
+    text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 18px;display:flex;flex-direction:column;gap:6px;min-height:44px;
+  }
+  .trio a:hover{border-color:var(--lime)}
+  .trio .tri{width:24px;height:21px;margin-bottom:6px}
+  .trio a:nth-child(2) .tri{background:linear-gradient(160deg,#ffb03a,#ed6e2d)}
+  .trio a:nth-child(3) .tri{background:linear-gradient(160deg,#ff7a5c,#c93a2e)}
+  .trio b{font-weight:600;font-size:1.05rem}
+  .trio span{color:var(--muted);font-size:.92rem;line-height:1.5}
+  @media (max-width:700px){ .trio{grid-template-columns:1fr} .trio a{flex-direction:row;align-items:center;gap:14px} .trio .tri{margin:0} }
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0 8px}
+  h2{font-size:clamp(1.9rem,4.5vw,2.7rem);margin:0 0 8px;font-weight:700;letter-spacing:-.015em}
+  h2 .tri{display:inline-block;width:26px;height:23px;margin-right:12px;vertical-align:baseline}
+  .sub{color:var(--muted);max-width:42rem;margin:0 0 28px;font-size:1.02rem}
+
+  /* code panel */
+  .code-panel{background:var(--code-bg);color:var(--code-text);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .code-head{display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid rgba(255,255,255,.14);flex-wrap:wrap}
+  .dots{display:flex;gap:7px}
+  .dots i{width:12px;height:12px;border-radius:50%;background:#ff5f57;display:block}
+  .dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+  .code-head .file{font-family:'JetBrains Mono',monospace;font-size:.85rem;opacity:.85;margin-right:auto}
+  .run-btn{background:linear-gradient(160deg,var(--lime-bright),#76b900);color:#1c2b00;border:0;font-weight:600;border-radius:999px;padding:9px 20px}
+  .run-btn:hover{filter:brightness(1.08)}
+  .code-body{padding:20px 22px 8px;font-family:'JetBrains Mono',monospace;font-size:.92rem;line-height:1.75}
+  .code-body pre{margin:0;white-space:pre-wrap;word-break:break-word;font:inherit}
+  .k{color:#ff9d2e}.s{color:#b8e62e}.p{color:#cdb9de}.f{color:#7dd3fc}
+  .console{margin:14px 22px 22px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.07);font-family:'JetBrains Mono',monospace;font-size:.9rem;line-height:1.7;min-height:3.4em}
+  .console .prompt{color:#b8e62e}
+  .caret{display:inline-block;width:9px;height:1.05em;background:#b8e62e;vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* filters + cards */
+  .filters{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 26px}
+  .filters button{
+    border:1.5px solid var(--line);background:var(--surface);color:var(--text);
+    border-radius:999px;padding:9px 20px;font-weight:600;
+  }
+  .filters button[aria-pressed="true"]{background:var(--plum);color:#fff;border-color:var(--plum)}
+  @media (prefers-color-scheme: dark){ .filters button[aria-pressed="true"]{background:var(--lime-bright);color:#1c2b00;border-color:var(--lime-bright)} }
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  @media (max-width:760px){ .grid{grid-template-columns:1fr} }
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 22px rgba(62,9,51,.07)}
+  .card[hidden]{display:none}
+  .card-media{aspect-ratio:16/9.4;overflow:hidden;background:#21082b}
+  .card-media img{width:100%;height:100%;object-fit:cover}
+  .card-media.contain img{object-fit:contain;padding:18px}
+  .card-media.top img{object-position:top}
+  .card-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .tag{font-family:'JetBrains Mono',monospace;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);font-weight:600}
+  .card h3{margin:0;font-size:1.35rem;font-weight:600}
+  .card p{margin:0;color:var(--muted)}
+  .tech{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--lime);margin-top:2px}
+  .card-link{margin-top:auto;padding-top:12px;font-weight:600;text-decoration:none;color:var(--lime);display:inline-flex;align-items:center;gap:7px;min-height:44px}
+  .card-link:hover{text-decoration:underline}
+  .card details{margin-top:auto;padding-top:10px}
+  .card summary{font-weight:600;color:var(--lime);cursor:pointer;padding:10px 0;min-height:44px}
+  .card details p{font-size:.95rem}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start}
+  @media (max-width:820px){ .about-grid{grid-template-columns:1fr} }
+  .about-grid figure{margin:0}
+  .about-grid figure img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/4.6;object-fit:cover;width:100%}
+  .about-grid figcaption{color:var(--muted);font-size:.9rem;margin-top:10px}
+  .about-copy h3{font-size:1.4rem;margin:0 0 10px;font-weight:600}
+  .about-copy p{color:var(--muted);margin:0 0 16px}
+  .about-copy p strong{color:var(--text);font-weight:600}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 22px;padding:0;list-style:none}
+  .chip-row li{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 15px;font-size:.92rem}
+  .chip-row.lime li{border-color:color-mix(in srgb,var(--lime) 55%,transparent);color:var(--lime);font-family:'JetBrains Mono',monospace;font-size:.85rem}
+  .chip-label{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);font-weight:600;margin:20px 0 0}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px}
+  @media (max-width:700px){ .duo{grid-template-columns:1fr} }
+  .duo img{border-radius:var(--radius);aspect-ratio:16/10;object-fit:cover;width:100%}
+
+  /* contact / footer */
+  .contact{margin:72px 0 0;background:var(--code-bg);color:#fff;position:relative;overflow:hidden}
+  .contact::before{
+    content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+    background:repeating-radial-gradient(circle at 112% 130%,
+      #210024 0 64px,#3e0933 64px 128px,#5e0f3d 128px 192px,#801843 192px 256px,
+      #a02644 256px 320px,#be3941 320px 384px,#d85239 384px 448px,#ed6e2d 448px 512px,#ff9d00 512px 576px);
+    -webkit-mask-image:linear-gradient(255deg,#000 0%,transparent 72%);
+            mask-image:linear-gradient(255deg,#000 0%,transparent 72%);
+  }
+  .contact-inner{position:relative;padding:64px 0 40px}
+  .contact h2{color:#fff}
+  .contact p{color:#e6d9f5;max-width:36rem}
+  .contact .cta{margin-top:26px}
+  .btn-white{background:#fff;color:#2a1038}
+  .btn-outline{border-color:rgba(255,255,255,.5);color:#fff;background:transparent}
+  .btn-outline:hover{border-color:var(--lime-bright);color:var(--lime-bright)}
+  footer{position:relative;border-top:1px solid rgba(255,255,255,.18);padding:20px 0 28px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;color:#cdb9de;font-size:.92rem}
+  footer .tri{width:18px;height:16px}
+  footer a{color:#fff;text-decoration:none;padding:10px 4px;min-height:44px;display:inline-flex;align-items:center}
+  footer a:hover{color:var(--lime-bright)}
+  footer .spacer{margin-right:auto;display:flex;align-items:center;gap:10px}
+</style>
 </head>
 <body>
 
-  <div id="container">
-
-    <!-- start menu block -->
-    <div id="menu">
-    <div class="box-outer" >
-    <div class="box" id="rotate">
-       <div class="items item1"></div>
-       <div class="items item2"></div>
-       <div class="items item3"></div>
-       <div class="items tri4" onclick="about()">
-          <div class="item4"></div>
-          <div class="item4-bar"></div>
-          <div class="item4-icon control" ><i class='fas fa-address-card'></i></div>
-       </div>
-       <div class="items item5"></div>
-       <div class="items tri6" onclick="projects()">
-          <div class="item6"></div>
-          <div class="item6-bar"></div>
-          <div class="item6-icon control"><i class='fas fa-code'></i></div>
-       </div>
-       <div class="items item7"></div>
-      <div class="items tri8 bcxdown" onclick="games()">
-          <div class="item8"></div>
-          <div class="item8-bar"></div>
-        <div class="item8-icon control"><i class='fas fa-gamepad'></i></div>
-      </div>
-      <div class="items tri9"></div>
-    </div>
-    </div>
-    </div>
-    <!-- end menu block -->
-
-<div id="body">
-<div id="height1" style="height:200px"></div>
-<div id="body-inner">
-  <div id="body-inner-overflow">
-
-
-   <div id="main-block-pre">
-     <!-- start of main-block-pre-wrapper-->
-     <div id="main-block-pre-wrapper">
-             <div id="quote">
-               <span class="title">Full Stack</span>
-               <span class="title">Web Developer</span>
-             </div>
-
-           <div id="media-background">
-               <div class="circle1"></div>
-             </div>
-
-           <div id="media-image" style="position: relative; z-index: 12; ">
-             <div class="circle2">
-               <a href="#" id="anchor" target="_blank">
-               <div id="image"></div>
-              </a>
-             </div>
-             </div>
-
-         <div id="media-text" style="display:none">
-           <div id="media-text-wrapper">
-             <div id="media-text-inner">
-               media text inner
-             </div>
-           </div>
-         </div>
-
-
-         </div>
-         <!--  end of main-block-pre-wrapper -->
-    </div>
-
-    <div id="main-block">
-        <div id="main-block-wrapper">
-          <div id="main-block-text">
-            <pre>
-            <code id="code" class="language-JavaScript">
-            const myLife={
-            "fullname":"bryancook",
-            "job":"configurator",
-            "date":new Date(),
-            "age": function(){
-              return this.date.getFullYear()-1994
-            },
-            "technologies":["React,Redux,JavaScript,CSS,MYSQL","PHP",
-            "Python","AWS","Nodejs","Puppeteer","git"],
-            "hobbies":["scootering","tennis","cycling"],
-            "interests":["Marvel","DC","chicken","cats","beagles","metal"],
-            "FavouriteBands":["Parkway Drive","Blink 182","Venues","Wednesday 13"]
-
-            };
-            var {hobbies,interests}=myLife;
-            console.log('Im a '+myLife.age()+' year-old web developer who enjoys
-            '+hobbies.join(",")+' and
-            my interests extends to '+interests.join(",")+');
-            </code>
-            </pre>
-          </div>
-          <div id="main-block-text2">
-
-          </div>
-          <div id="main-block-stack">
-
-          </div>
-        </div>
-    </div>
-
-
-<!-- body-inner -->
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Bryan Cook — back to top">
+      <span>Bryan Cook<small>web dev hobbyist</small></span>
+    </a>
+    <nav aria-label="Sections" style="display:flex;align-items:center;gap:18px">
+      <a href="#viewer" aria-label="3D Model Viewer" title="3D Model Viewer" style="font-size:1.45rem;text-decoration:none">🧊</a>
+      <a href="https://johnschubert.com" target="_blank" rel="noopener" aria-label="johnschubert.com" title="johnschubert.com" style="font-size:1.45rem;text-decoration:none">🌐</a>
+      <a href="https://www.instagram.com/cookbryan94/" target="_blank" rel="noopener" aria-label="Bryan Cook on Instagram" title="Instagram" style="display:inline-flex">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </nav>
   </div>
-</div>
-</div>
+</header>
 
-
-    <div id="menu-addition">
-      <div id="menu-addition-block">
-        <div class="options option1">
-          <div onclick="swap('darts')">Darts Scorer</div>
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <div>
+          <p class="hello">// hello, I'm</p>
+          <h1>Bryan Cook
+                      </h1>
+          <p class="lede">I'm a <strong>web dev hobbyist</strong> interested in <strong>3D CAD modelling</strong>. I build small tools for the web — like the 3D model viewer below — and tinker with models I can open, rotate and save.</p>
         </div>
-        <div class="options option2">
-          <div onclick="swap('4inarow')">4-in-a-row</div>
+        <div class="photo-card">
+          <img src="images/image1.jpg" alt="Bryan Cook wearing sunglasses at an outdoor café table" width="768" height="768">
+          <div class="photo-badge">&lt;/&gt; bryancook94</div>
         </div>
       </div>
 
     </div>
-
   </div>
 
+  <section class="wrap" aria-label="Explore">
+    <div style="display:grid;gap:14px">
+      <a href="#viewer" style="display:flex;gap:16px;align-items:center;padding:20px;border-radius:20px;background:rgba(255,255,255,.05);color:inherit;text-decoration:none"><span style="font-size:1.8rem">🧊</span><span><b>3D Model Viewer</b><br><span>GLB, glTF, OBJ &amp; STL in your browser</span></span></a>
+      <a href="#code-heading" style="display:flex;gap:16px;align-items:center;padding:20px;border-radius:20px;background:rgba(255,255,255,.05);color:inherit;text-decoration:none"><span style="font-size:1.5rem;font-weight:700">&lt;/&gt;</span><span><b>const myLife</b><br><span>The introduction, in JavaScript</span></span></a>
+      <a href="https://www.instagram.com/cookbryan94/" target="_blank" rel="noopener" style="display:flex;gap:16px;align-items:center;padding:20px;border-radius:20px;background:rgba(255,255,255,.05);color:inherit;text-decoration:none"><span style="font-size:1.8rem">📷</span><span><b>Instagram ↗</b><br><span>@cookbryan94</span></span></a>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="code-heading">
+    <h2 id="code-heading"><span aria-hidden="true">&lt;/&gt;</span> const myLife</h2>
+    <p class="sub">The original site typed this out one token at a time. It still does — press run and it will introduce me properly.</p>
+    <div class="code-panel">
+      <div class="code-head">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="file">myLife.js</span>
+        <button class="run-btn" id="runBtn" type="button">▶ Run</button>
+      </div>
+      <div class="code-body"><pre id="codePre" aria-label="JavaScript object describing Bryan Cook"></pre></div>
+      <div class="console" id="consoleOut" role="status" aria-live="polite"><span class="prompt">&gt;</span> <span id="consoleText">waiting to run…</span> <span class="caret" aria-hidden="true"></span></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="viewer" aria-labelledby="viewer-heading">
+    <h2 id="viewer-heading"><span aria-hidden="true">🧊</span> AI 3D Model Viewer</h2>
+    <p class="sub">Open a GLB, glTF, OBJ or STL model in your browser — drag to rotate, scroll or pinch to zoom. Nothing is uploaded.</p>
+    <div class="code-panel" style="padding:16px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+        <label class="btn btn-lime" style="cursor:pointer">Open model<input id="modelFile" type="file" accept=".glb,.gltf,.obj,.stl" hidden></label>
+        <button class="btn btn-ghost" id="viewerSnapshot" type="button">Save snapshot</button>
+        <button class="btn btn-ghost" id="viewerVideo" type="button">Save video</button>
+        <span id="viewerStatus" role="status">Sample torus knot — drop a model file onto the viewer to replace it.</span>
+      </div>
+      <div id="viewerMount" style="height:min(62vh,560px);border-radius:16px;overflow:hidden;background:#0a0f0a"></div>
+    </div>
+  </section>
 
 
+
+    <div class="wrap">
+      <footer>
+        <span class="spacer">Bryan Cook · <span id="year"></span></span>
+        <a href="https://github.com/bryancook94/bryancook94.github.io" target="_blank" rel="noopener">Site source ↗</a>
+      </footer>
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* ---- myLife code panel ---- */
+  var lines = [
+    '<span class="k">const</span> myLife = {',
+    '  <span class="p">"fullname"</span>: <span class="s">"bryancook"</span>,',
+    '  <span class="p">"job"</span>: <span class="s">"configurator"</span>,',
+    '  <span class="p">"date"</span>: <span class="k">new</span> <span class="f">Date</span>(),',
+    '  <span class="p">"age"</span>: <span class="k">function</span>() {',
+    '    <span class="k">return</span> <span class="k">this</span>.date.<span class="f">getFullYear</span>() - 1994',
+    '  },',
+    '  <span class="p">"technologies"</span>: [<span class="s">"React"</span>, <span class="s">"Redux"</span>, <span class="s">"JavaScript"</span>,',
+    '    <span class="s">"CSS"</span>, <span class="s">"MySQL"</span>, <span class="s">"PHP"</span>, <span class="s">"Python"</span>,',
+    '    <span class="s">"AWS"</span>, <span class="s">"Node.js"</span>, <span class="s">"Puppeteer"</span>, <span class="s">"git"</span>],',
+    '  <span class="p">"hobbies"</span>: [<span class="s">"scootering"</span>, <span class="s">"tennis"</span>, <span class="s">"cycling"</span>],',
+    '  <span class="p">"interests"</span>: [<span class="s">"Marvel"</span>, <span class="s">"DC"</span>, <span class="s">"chicken"</span>,',
+    '    <span class="s">"cats"</span>, <span class="s">"beagles"</span>, <span class="s">"metal"</span>],',
+    '  <span class="p">"FavouriteBands"</span>: [<span class="s">"Parkway Drive"</span>,',
+    '    <span class="s">"Blink-182"</span>, <span class="s">"Venues"</span>, <span class="s">"Wednesday 13"</span>]',
+    '};'
+  ];
+  var pre = document.getElementById("codePre");
+  var consoleText = document.getElementById("consoleText");
+  var timer = null;
+
+  function intro(){
+    var age = new Date().getFullYear() - 1994;
+    return "I'm a web dev hobbyist interested in 3D CAD modelling.";
+  }
+  function typeLines(done){
+    if (timer) { clearInterval(timer); timer = null; }
+    if (reduced) { pre.innerHTML = lines.join("\n"); if (done) done(); return; }
+    var i = 0;
+    pre.innerHTML = "";
+    timer = setInterval(function(){
+      pre.innerHTML = lines.slice(0, i + 1).join("\n");
+      i++;
+      if (i >= lines.length) { clearInterval(timer); timer = null; if (done) done(); }
+    }, 130);
+  }
+  var started = false;
+  function startOnce(){
+    if (started) return; started = true;
+    typeLines(function(){ consoleText.textContent = intro(); });
+  }
+  if ("IntersectionObserver" in window && !reduced) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { startOnce(); io.disconnect(); } });
+    }, { threshold: 0.25 });
+    io.observe(pre);
+    /* Start shortly after load, like the original, even before scrolling to it */
+    setTimeout(startOnce, 1200);
+  } else {
+    startOnce();
+  }
+  document.getElementById("runBtn").addEventListener("click", function(){
+    consoleText.textContent = "running myLife.js…";
+    started = true;
+    typeLines(function(){ consoleText.textContent = intro(); });
+  });
+
+  /* ---- project / game filter ---- */
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".filters button"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#cardGrid .card"));
+  function setFilter(kind){
+    buttons.forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === kind)); });
+    cards.forEach(function(c){ c.hidden = !(kind === "all" || c.getAttribute("data-kind") === kind); });
+  }
+  buttons.forEach(function(b){
+    b.addEventListener("click", function(){ setFilter(b.getAttribute("data-filter")); });
+  });
+  document.querySelectorAll("[data-filter-link]").forEach(function(a){
+    a.addEventListener("click", function(){ setFilter(a.getAttribute("data-filter-link") === "games" ? "game" : "all"); });
+  });
+
+})();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+const mount=document.getElementById('viewerMount'), status=document.getElementById('viewerStatus');
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2)); mount.appendChild(renderer.domElement);
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x0a0f0a);
+const camera=new THREE.PerspectiveCamera(45,1,0.1,1000); camera.position.set(3.2,2.2,4.2);
+const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x1a331a,1.6));
+const key=new THREE.DirectionalLight(0xffffff,2.2); key.position.set(4,6,5); scene.add(key);
+scene.add(new THREE.GridHelper(8,16,0x2ee66b,0x1d3a24));
+let model=new THREE.Mesh(new THREE.TorusKnotGeometry(1,0.32,180,28),new THREE.MeshStandardMaterial({color:0x2ee66b,roughness:0.35,metalness:0.15}));
+scene.add(model);
+function resize(){const w=mount.clientWidth,h=mount.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+addEventListener('resize',resize); resize();
+renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
+function frame(obj){const box=new THREE.Box3().setFromObject(obj),c=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3()).length()||2;obj.position.sub(c);camera.position.set(size*0.75,size*0.5,size*0.95);controls.target.set(0,0,0);controls.update();}
+async function load(file){const ext=file.name.split('.').pop().toLowerCase(),url=URL.createObjectURL(file);try{let obj;
+ if(ext==='glb'||ext==='gltf') obj=(await new GLTFLoader().loadAsync(url)).scene;
+ else if(ext==='obj') obj=await new OBJLoader().loadAsync(url);
+ else if(ext==='stl'){const g=await new STLLoader().loadAsync(url);obj=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x2ee66b,roughness:0.4}));}
+ else throw new Error('Use a GLB, glTF, OBJ or STL file.');
+ scene.remove(model); model=obj; scene.add(model); frame(model); status.textContent=file.name;
+}catch(e){status.textContent='Could not open that model: '+e.message;}finally{URL.revokeObjectURL(url);}}
+document.getElementById('modelFile').addEventListener('change',e=>{if(e.target.files[0])load(e.target.files[0]);});
+mount.addEventListener('dragover',e=>e.preventDefault());
+mount.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.files[0])load(e.dataTransfer.files[0]);});
+document.getElementById('viewerSnapshot').addEventListener('click',()=>{renderer.render(scene,camera);const a=document.createElement('a');a.href=renderer.domElement.toDataURL('image/png');a.download='model-snapshot.png';a.click();});
+document.getElementById('viewerVideo').addEventListener('click',()=>{const type=['video/mp4','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));if(!type){status.textContent='Video recording is not supported in this browser.';return;}
+ const rec=new MediaRecorder(renderer.domElement.captureStream(60),{mimeType:type}),chunks=[],prev=controls.autoRotate,prevSpeed=controls.autoRotateSpeed;
+ controls.autoRotate=true;controls.autoRotateSpeed=15;rec.ondataavailable=e=>chunks.push(e.data);
+ rec.onstop=()=>{controls.autoRotate=prev;controls.autoRotateSpeed=prevSpeed;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type}));a.download='model-rotation.'+(type.includes('mp4')?'mp4':'webm');a.click();};
+ status.textContent='Recording one rotation…';rec.start();setTimeout(()=>{rec.stop();status.textContent='Video saved — one full rotation.';},4000);});
+</script>
 </body>
-<footer>
-  <script type="text/javascript" src="./highlight.js"></script>
-</footer>
 </html>
