@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Bryan Cook — full stack web developer. Projects, games and experiments built to make life easier, one project at a time.">
+<meta name="description" content="Bryan Cook — web dev hobbyist interested in 3D CAD modelling.">
 <link rel="icon" href="data:,">
-<title>Bryan Cook — Full Stack Web Developer</title>
+<title>Bryan Cook — Web Dev Hobbyist</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -207,13 +207,20 @@
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="Bryan Cook — back to top">
       <span class="tri" aria-hidden="true"></span>
-      <span>Bryan Cook<small>full stack web developer</small></span>
+      <span>Bryan Cook<small>web dev hobbyist</small></span>
     </a>
-    <nav aria-label="Sections">
-      <a href="#viewer">3D Model Viewer</a>
-      <a href="#games">Games</a>
-      <a href="https://johnschubert.com" target="_blank" rel="noopener">johnschubert.com ↗</a>
-      <a class="nav-github" href="https://github.com/bryancook94" target="_blank" rel="noopener">GitHub ↗</a>
+    <nav aria-label="Sections" style="display:flex;align-items:center;gap:14px">
+      <details style="position:relative">
+        <summary aria-label="More links" title="More links" style="cursor:pointer;list-style:none;font-size:1.35rem;line-height:1">🔗</summary>
+        <div style="position:absolute;right:0;top:130%;min-width:210px;padding:12px;border-radius:14px;background:#17102a;box-shadow:0 14px 34px rgba(0,0,0,.45);display:grid;gap:10px;z-index:30">
+          <a href="#viewer">3D Model Viewer</a>
+          <a href="https://johnschubert.com" target="_blank" rel="noopener">johnschubert.com ↗</a>
+          <a href="https://github.com/bryancook94" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </details>
+      <a href="https://www.instagram.com/cookbryan94/" target="_blank" rel="noopener" aria-label="Bryan Cook on Instagram" title="Instagram" style="display:inline-flex">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg>
+      </a>
     </nav>
   </div>
 </header>
@@ -225,13 +232,8 @@
         <div>
           <p class="hello">// hello, I'm</p>
           <h1>Bryan Cook
-            <span class="role">Full Stack Web Developer</span>
-          </h1>
-          <p class="lede">When I'm not out <strong>cycling</strong> or playing <strong>tennis</strong>, I try to make my life easier — <strong>one project at a time</strong>. Self-taught, configurator by day, and builder of everything from Strava automations to a Raspberry Pi smart mirror.</p>
-          <div class="cta">
-            <a class="btn btn-lime" href="#viewer">Try the 3D model viewer</a>
-            <a class="btn btn-ghost" href="https://github.com/bryancook94" target="_blank" rel="noopener">github.com/bryancook94 ↗</a>
-          </div>
+                      </h1>
+          <p class="lede">I'm a <strong>web dev hobbyist</strong> interested in <strong>3D CAD modelling</strong>. I build small tools for the web — like the 3D model viewer below — and tinker with models I can open, rotate and save.</p>
         </div>
         <div class="photo-card">
           <img src="images/image1.jpg" alt="Bryan Cook wearing sunglasses at an outdoor café table" width="768" height="768">
@@ -239,11 +241,6 @@
         </div>
       </div>
 
-      <div class="trio">
-        <a href="#viewer"><span class="tri" aria-hidden="true"></span><span><b>3D Model Viewer</b><br><span>Open GLB, glTF, OBJ and STL models</span></span></a>
-        <a href="#games"><span class="tri" aria-hidden="true"></span><span><b>Games</b><br><span>Darts Scorer and 4-in-a-row</span></span></a>
-        <a href="https://johnschubert.com" target="_blank" rel="noopener"><span class="tri" aria-hidden="true"></span><span><b>johnschubert.com</b><br><span>Visit John Schubert ↗</span></span></a>
-      </div>
     </div>
   </div>
 
@@ -313,9 +310,7 @@
     <div class="wrap">
       <footer>
         <span class="spacer"><span class="tri" aria-hidden="true"></span> Bryan Cook · <span id="year"></span></span>
-        <a href="#viewer">3D Model Viewer</a>
         <a href="#games">Games</a>
-        <a href="https://johnschubert.com" target="_blank" rel="noopener">johnschubert.com ↗</a>
         <a href="https://github.com/bryancook94/bryancook94.github.io" target="_blank" rel="noopener">Site source ↗</a>
       </footer>
     </div>
@@ -353,7 +348,7 @@
 
   function intro(){
     var age = new Date().getFullYear() - 1994;
-    return "I'm a " + age + " year-old web developer who enjoys scootering, tennis, cycling and my interests extend to Marvel, DC, chicken, cats, beagles, metal.";
+    return "I'm a web dev hobbyist interested in 3D CAD modelling.";
   }
   function typeLines(done){
     if (timer) { clearInterval(timer); timer = null; }
