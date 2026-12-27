@@ -455,8 +455,8 @@
       entries.forEach(function(e){ if (e.isIntersecting) { startOnce(); io.disconnect(); } });
     }, { threshold: 0.25 });
     io.observe(pre);
-    /* Fallback so the panel is never empty if it is already past the fold */
-    setTimeout(startOnce, 4000);
+    /* Start shortly after load, like the original, even before scrolling to it */
+    setTimeout(startOnce, 1200);
   } else {
     startOnce();
   }
