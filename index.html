@@ -282,6 +282,23 @@
         <button class="btn btn-ghost" id="viewerWireframe" type="button" aria-pressed="false">Wireframe</button>
         <button class="btn btn-lime" id="viewerGrid" type="button" aria-pressed="true">Floor grid</button>
       </div>
+
+      <h3 style="margin:22px 0 6px">Model gallery</h3>
+      <p style="opacity:.8;margin:0 0 12px">Tap a model to load it in the viewer above.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-ghost gallery-model" type="button" data-file="models/DartsStand-DartsStand.stl" data-name="Darts Stand">Darts Stand</button>
+        <button class="btn btn-ghost gallery-model" type="button" data-file="models/CardWand-Compound.stl" data-name="Card Wand">Card Wand</button>
+        <button class="btn btn-ghost gallery-model" type="button" data-file="models/Buckle-Male-piece-1.stl" data-name="Buckle — Male Piece">Buckle — Male Piece</button>
+        <button class="btn btn-ghost gallery-model" type="button" data-file="models/Buckle-Female-piece-2.stl" data-name="Buckle — Female Piece">Buckle — Female Piece</button>
+        <button class="btn btn-ghost gallery-model" type="button" data-file="models/PadelabRacketHolderDoveTail-HolderBall.stl" data-name="Padel Racket Holder">Padel Racket Holder</button>
+        <button class="btn btn-ghost gallery-model" type="button" data-file="models/Alex-Collins-Mounts-2026-Classic-Rackets-Invert-Holder2.stl" data-name="Classic Racket Mount">Classic Racket Mount</button>
+        <button class="btn btn-ghost gallery-model" type="button" data-file="models/Battery-Dispenser-Final.stl" data-name="Battery Dispenser">Battery Dispenser</button>
+        <button class="btn btn-ghost gallery-model" type="button" data-file="models/Cube-Jennie.stl" data-name="Cube — Jennie">Cube — Jennie</button>
+        <button class="btn btn-ghost gallery-model" type="button" data-file="models/Cube-Rupert.stl" data-name="Cube — Rupert">Cube — Rupert</button>
+        <button class="btn btn-ghost gallery-model" type="button" data-file="models/cable-hooks.stl" data-name="Cable Hooks">Cable Hooks</button>
+        <button class="btn btn-ghost gallery-model" type="button" data-file="models/JengaBlock-Hollow.stl" data-name="Jenga Block">Jenga Block</button>
+        <button class="btn btn-ghost gallery-model" type="button" data-file="models/CrankArmCover-Body.stl" data-name="Crank Arm Cover">Crank Arm Cover</button>
+      </div>
       <p id="viewerStatus" role="status" style="opacity:.8">Models are rendered locally in your browser with Three.js — nothing is uploaded. A single self-contained .glb works best; glTF files that reference external .bin or texture files may not load.</p>
     </div>
   </section>
@@ -412,6 +429,17 @@ document.getElementById('viewerWireframe').addEventListener('click',e=>{let on=e
 document.getElementById('viewerGrid').addEventListener('click',e=>{grid.visible=!grid.visible;setToggle(e.currentTarget,grid.visible);});
 document.getElementById('viewerReset').addEventListener('click',()=>frame(model));
 document.getElementById('viewerSample').addEventListener('click',()=>{scene.remove(model);model=new THREE.Mesh(new THREE.TorusKnotGeometry(1,0.32,180,28),new THREE.MeshStandardMaterial({color:document.getElementById('modelColour').value,roughness:0.35,metalness:0.15}));scene.add(model);frame(model);updateStats('Sample model — torus knot');});
+
+document.querySelectorAll('.gallery-model').forEach(btn=>btn.addEventListener('click',async()=>{
+ const status=document.getElementById('viewerStatus'); status.textContent='Loading '+btn.dataset.name+'…';
+ try{const buf=await (await fetch(btn.dataset.file)).arrayBuffer();
+  const geo=new STLLoader().parse(buf); geo.computeVertexNormals();
+  const obj=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:document.getElementById('modelColour').value,roughness:0.35,metalness:0.15}));
+  scene.remove(model); model=obj; scene.add(model); frame(model); updateStats(btn.dataset.name);
+  status.textContent=btn.dataset.name+' loaded — drag to rotate, scroll or pinch to zoom.';
+  document.getElementById('viewerMount').scrollIntoView({behavior:'smooth',block:'center'});
+ }catch(e){status.textContent='Could not load '+btn.dataset.name+'.';}
+}));
 function frame(obj){const box=new THREE.Box3().setFromObject(obj),c=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3()).length()||2;obj.position.sub(c);camera.position.set(size*0.75,size*0.5,size*0.95);controls.target.set(0,0,0);controls.update();}
 async function load(file){const ext=file.name.split('.').pop().toLowerCase(),url=URL.createObjectURL(file);try{let obj;
  if(ext==='glb'||ext==='gltf') obj=(await new GLTFLoader().loadAsync(url)).scene;
