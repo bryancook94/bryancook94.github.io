@@ -1,158 +1,98 @@
-
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- https://www.iconfinder.com/search/?q=mysql -->
-  <!-- https://www.svgbackgrounds.com/?fbclid=IwAR0amrNaYApMtkMgh9_k6fvxAXOV-t0fMsGgGfd_B_kVnh6Gvjcka0dsn4w#rainbow-vortex -->
-  <title>Bryan Cook</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300&display=swap" rel="stylesheet">
-
-  <script type="text/javascript" src="./main.js"></script>
+  <meta name="description" content="Bryan Cook — Full Stack Web Developer. React, Node.js, PHP, Python and AWS.">
+  <title>Bryan Cook — Full Stack Web Developer</title>
+  <link rel="icon" href="./favicon.ico">
   <link rel="stylesheet" href="./main.css">
-  <link rel="stylesheet" href="./mainmobile.css">
-
-  <link rel="stylesheet" href="https://highlightjs.org/static/demo/styles/atom-one-dark.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.1.0/highlight.min.js"></script>
-
 </head>
 <body>
+  <header class="nav">
+    <a class="logo" href="#top">BC<span>.</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#stack">Stack</a>
+      <a href="#projects">Projects</a>
+      <a href="#games">Games</a>
+      <a href="https://github.com/bryancook94" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
 
-  <div id="container">
-
-    <!-- start menu block -->
-    <div id="menu">
-    <div class="box-outer" >
-    <div class="box" id="rotate">
-       <div class="items item1"></div>
-       <div class="items item2"></div>
-       <div class="items item3"></div>
-       <div class="items tri4" onclick="about()">
-          <div class="item4"></div>
-          <div class="item4-bar"></div>
-          <div class="item4-icon control" ><i class='fas fa-address-card'></i></div>
-       </div>
-       <div class="items item5"></div>
-       <div class="items tri6" onclick="projects()">
-          <div class="item6"></div>
-          <div class="item6-bar"></div>
-          <div class="item6-icon control"><i class='fas fa-code'></i></div>
-       </div>
-       <div class="items item7"></div>
-      <div class="items tri8 bcxdown" onclick="games()">
-          <div class="item8"></div>
-          <div class="item8-bar"></div>
-        <div class="item8-icon control"><i class='fas fa-gamepad'></i></div>
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">Hello, I'm Bryan Cook</p>
+      <h1>Full Stack<br><span>Web Developer</span></h1>
+      <p class="lede">I build web apps end to end — React front ends, Node.js and PHP back ends, and the automation that ties it all together.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn" href="https://github.com/bryancook94" target="_blank" rel="noopener">GitHub profile</a>
       </div>
-      <div class="items tri9"></div>
-    </div>
-    </div>
-    </div>
-    <!-- end menu block -->
+    </section>
 
-<div id="body">
-<div id="height1" style="height:200px"></div>
-<div id="body-inner">
-  <div id="body-inner-overflow">
-
-
-   <div id="main-block-pre">
-     <!-- start of main-block-pre-wrapper-->
-     <div id="main-block-pre-wrapper">
-             <div id="quote">
-               <span class="title">Full Stack</span>
-               <span class="title">Web Developer</span>
-             </div>
-
-           <div id="media-background">
-               <div class="circle1"></div>
-             </div>
-
-           <div id="media-image" style="position: relative; z-index: 12; ">
-             <div class="circle2">
-               <a href="#" id="anchor" target="_blank">
-               <div id="image"></div>
-              </a>
-             </div>
-             </div>
-
-         <div id="media-text" style="display:none">
-           <div id="media-text-wrapper">
-             <div id="media-text-inner">
-               media text inner
-             </div>
-           </div>
-         </div>
-
-
-         </div>
-         <!--  end of main-block-pre-wrapper -->
-    </div>
-
-    <div id="main-block">
-        <div id="main-block-wrapper">
-          <div id="main-block-text">
-            <pre>
-            <code id="code" class="language-JavaScript">
-            const myLife={
-            "fullname":"bryancook",
-            "job":"configurator",
-            "date":new Date(),
-            "age": function(){
-              return this.date.getFullYear()-1994
-            },
-            "technologies":["React,Redux,JavaScript,CSS,MYSQL","PHP",
-            "Python","AWS","Nodejs","Puppeteer","git"],
-            "hobbies":["scootering","tennis","cycling"],
-            "interests":["Marvel","DC","chicken","cats","beagles","metal"],
-            "FavouriteBands":["Parkway Drive","Blink 182","Venues","Wednesday 13"]
-
-            };
-            var {hobbies,interests}=myLife;
-            console.log('Im a '+myLife.age()+' year-old web developer who enjoys
-            '+hobbies.join(",")+' and
-            my interests extends to '+interests.join(",")+');
-            </code>
-            </pre>
-          </div>
-          <div id="main-block-text2">
-
-          </div>
-          <div id="main-block-stack">
-
-          </div>
+    <section id="about" class="panel">
+      <h2>About</h2>
+      <div class="about-grid">
+        <div>
+          <p>I'm a <span id="age">32</span>-year-old web developer and configurator. Away from the keyboard I enjoy scootering, tennis and cycling.</p>
+          <p>Interests: Marvel, DC, chicken, cats, beagles and metal. Favourite bands include Parkway Drive, Blink-182, Venues and Wednesday 13.</p>
         </div>
-    </div>
-
-
-<!-- body-inner -->
-  </div>
-</div>
-</div>
-
-
-    <div id="menu-addition">
-      <div id="menu-addition-block">
-        <div class="options option1">
-          <div onclick="swap('darts')">Darts Scorer</div>
-        </div>
-        <div class="options option2">
-          <div onclick="swap('4inarow')">4-in-a-row</div>
-        </div>
+        <pre class="code" aria-label="About Bryan in code"><code>const myLife = {
+  fullname: "Bryan Cook",
+  job: "Full Stack Web Developer",
+  hobbies: ["scootering", "tennis", "cycling"],
+  interests: ["Marvel", "DC", "cats", "beagles", "metal"]
+};</code></pre>
       </div>
+    </section>
 
-    </div>
+    <section id="stack" class="panel">
+      <h2>Tech stack</h2>
+      <ul class="chips">
+        <li>React</li><li>Redux</li><li>JavaScript</li><li>CSS</li>
+        <li>Node.js</li><li>PHP</li><li>Python</li><li>MySQL</li>
+        <li>AWS</li><li>Puppeteer</li><li>Git</li>
+      </ul>
+    </section>
 
-  </div>
+    <section id="projects" class="panel">
+      <h2>Projects</h2>
+      <div class="cards">
+        <a class="card" href="./projects/projects.html">
+          <h3>Project archive</h3>
+          <p>Earlier builds and experiments, including a React/Redux component project.</p>
+        </a>
+        <a class="card" href="https://github.com/bryancook94" target="_blank" rel="noopener">
+          <h3>GitHub</h3>
+          <p>Code, experiments and works in progress.</p>
+        </a>
+      </div>
+    </section>
 
+    <section id="games" class="panel">
+      <h2>Games</h2>
+      <div class="cards">
+        <a class="card" href="./games/darts.html">
+          <h3>Darts Scorer</h3>
+          <p>Score a game of darts in the browser.</p>
+        </a>
+        <a class="card" href="./games/4inarow.html">
+          <h3>4-in-a-row</h3>
+          <p>The classic connect-four style game.</p>
+        </a>
+        <a class="card" href="./games/games.html">
+          <h3>All games</h3>
+          <p>Browse everything in the games folder.</p>
+        </a>
+      </div>
+    </section>
+  </main>
 
+  <footer>
+    <p>© <span id="year"></span> Bryan Cook · Built with HTML, CSS and JavaScript</p>
+  </footer>
 
+  <script src="./main.js"></script>
 </body>
-<footer>
-  <script type="text/javascript" src="./highlight.js"></script>
-</footer>
 </html>
