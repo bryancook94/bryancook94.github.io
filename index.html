@@ -210,9 +210,9 @@
       <span>Bryan Cook<small>full stack web developer</small></span>
     </a>
     <nav aria-label="Sections">
-      <a href="#projects">Projects</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+      <a href="#viewer">3D Model Viewer</a>
+      <a href="#games">Games</a>
+      <a href="https://johnschubert.com" target="_blank" rel="noopener">johnschubert.com ↗</a>
       <a class="nav-github" href="https://github.com/bryancook94" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
   </div>
@@ -229,7 +229,7 @@
           </h1>
           <p class="lede">When I'm not out <strong>cycling</strong> or playing <strong>tennis</strong>, I try to make my life easier — <strong>one project at a time</strong>. Self-taught, configurator by day, and builder of everything from Strava automations to a Raspberry Pi smart mirror.</p>
           <div class="cta">
-            <a class="btn btn-lime" href="#projects">See the projects</a>
+            <a class="btn btn-lime" href="#viewer">Try the 3D model viewer</a>
             <a class="btn btn-ghost" href="https://github.com/bryancook94" target="_blank" rel="noopener">github.com/bryancook94 ↗</a>
           </div>
         </div>
@@ -240,9 +240,9 @@
       </div>
 
       <div class="trio">
-        <a href="#about"><span class="tri" aria-hidden="true"></span><span><b>About</b><br><span>It all started with a smart mirror…</span></span></a>
-        <a href="#projects"><span class="tri" aria-hidden="true"></span><span><b>Projects</b><br><span>AutoKudos, Sub3, Witney Velo &amp; more</span></span></a>
-        <a href="#projects" data-filter-link="games"><span class="tri" aria-hidden="true"></span><span><b>Games</b><br><span>Darts Scorer and 4-in-a-row</span></span></a>
+        <a href="#viewer"><span class="tri" aria-hidden="true"></span><span><b>3D Model Viewer</b><br><span>Open GLB, glTF, OBJ and STL models</span></span></a>
+        <a href="#games"><span class="tri" aria-hidden="true"></span><span><b>Games</b><br><span>Darts Scorer and 4-in-a-row</span></span></a>
+        <a href="https://johnschubert.com" target="_blank" rel="noopener"><span class="tri" aria-hidden="true"></span><span><b>johnschubert.com</b><br><span>Visit John Schubert ↗</span></span></a>
       </div>
     </div>
   </div>
@@ -261,64 +261,28 @@
     </div>
   </section>
 
-  <section class="wrap" id="projects" aria-labelledby="projects-heading">
-    <h2 id="projects-heading"><span class="tri" aria-hidden="true"></span>Projects &amp; games</h2>
-    <p class="sub">Things built to scratch an itch: give every Strava effort a thumbs up, support a local cycling club, break a 100-mile record, or just keep score at darts.</p>
-    <div class="filters" role="group" aria-label="Filter projects and games">
-      <button type="button" data-filter="all" aria-pressed="true">All</button>
-      <button type="button" data-filter="project" aria-pressed="false">Projects</button>
-      <button type="button" data-filter="game" aria-pressed="false">Games</button>
+  <section class="wrap" id="viewer" aria-labelledby="viewer-heading">
+    <h2 id="viewer-heading"><span class="tri" aria-hidden="true"></span>AI 3D Model Viewer</h2>
+    <p class="sub">Open a GLB, glTF, OBJ or STL model in your browser — drag to rotate, scroll or pinch to zoom. Nothing is uploaded.</p>
+    <div class="code-panel" style="padding:16px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+        <label class="btn btn-lime" style="cursor:pointer">Open model<input id="modelFile" type="file" accept=".glb,.gltf,.obj,.stl" hidden></label>
+        <button class="btn btn-ghost" id="viewerSnapshot" type="button">Save snapshot</button>
+        <button class="btn btn-ghost" id="viewerVideo" type="button">Save video</button>
+        <span id="viewerStatus" role="status">Sample torus knot — drop a model file onto the viewer to replace it.</span>
+      </div>
+      <div id="viewerMount" style="height:min(62vh,560px);border-radius:16px;overflow:hidden;background:#0a0f0a"></div>
     </div>
+  </section>
+
+  <section class="wrap" id="games" aria-labelledby="games-heading">
+    <h2 id="games-heading"><span class="tri" aria-hidden="true"></span>Games</h2>
+    <p class="sub">Small games built in the browser.</p>
     <div class="grid" id="cardGrid">
 
-      <article class="card" data-kind="project">
-        <div class="card-media top"><img src="images/strava1.png" alt="Strava dashboard showing one of Bryan's rides" loading="lazy"></div>
-        <div class="card-body">
-          <span class="tag">Project · Automation</span>
-          <h3>AutoKudos</h3>
-          <p>Every effort on Strava deserves a thumbs up! A Puppeteer Lambda automates kudos, allowing me to only focus on the comments. Find me on Strava and let the kudos begin!</p>
-          <p class="tech">Puppeteer · AWS Lambda · Node.js</p>
-          <details>
-            <summary>How it works</summary>
-            <p>Headless Chromium logs in, opens the dashboard feed, clicks every “add kudo” button it finds, then closes the browser and reports how many kudos were given.</p>
-          </details>
-        </div>
-      </article>
 
-      <article class="card" data-kind="project">
-        <div class="card-media"><img src="images/banner.jpg" alt="Cyclist riding a misty mountain road ahead of a team car" loading="lazy"></div>
-        <div class="card-body">
-          <span class="tag">Project · Cycling</span>
-          <h3>Project-Sub3</h3>
-          <p>A React page hosted on GitHub dedicated to the breaking of the 100 mile record. The form should be considered inactive whilst Jonathan is on his new adventure with GCN.</p>
-          <p>This project gave me the chance to explore and use DynamoDB, API Gateway and Lambda.</p>
-          <p class="tech">React · DynamoDB · API Gateway · Lambda</p>
-          <a class="card-link" href="https://project-sub3.com/" target="_blank" rel="noopener">Visit project-sub3.com ↗</a>
-        </div>
-      </article>
 
-      <article class="card" data-kind="project">
-        <div class="card-media"><img src="images/dotcom1.png" alt="Doallmywork microsite generator interface on a blue background" loading="lazy"></div>
-        <div class="card-body">
-          <span class="tag">Project · Hackathon</span>
-          <h3>Doallmywork.com</h3>
-          <p>Prepared for a company hackathon, this project is a vast improvement on the original and is my first EC2 hosted app. It includes generators for construction of microsites and emails.</p>
-          <p class="tech">React · Redux · Puppeteer · Nginx · EC2</p>
-          <a class="card-link" href="https://doallmywork.com/microsite" target="_blank" rel="noopener">Try the microsite generator ↗</a>
-        </div>
-      </article>
 
-      <article class="card" data-kind="project">
-        <div class="card-media contain"><img src="images/wvlogo.png" alt="Witney Velo cycling club logo" loading="lazy"></div>
-        <div class="card-body">
-          <span class="tag">Project · Cycling club</span>
-          <h3>WitneyVelo.com</h3>
-          <p>Hosted on S3, this was a fun project to help support my brother's formation of a new local cycling club — a club with less rules and more fun!</p>
-          <p>A create-react-app using Strava to identify users before they upload to the gallery. It also displays local weather data and our favourite collection of routes.</p>
-          <p class="tech">React · Strava API · AWS S3</p>
-          <a class="card-link" href="https://witneyvelo.com/" target="_blank" rel="noopener">Visit witneyvelo.com ↗</a>
-        </div>
-      </article>
 
       <article class="card" data-kind="game">
         <div class="card-media contain"><img src="images/darts3.png" alt="Darts Scorer showing a dartboard and two players' scores" loading="lazy"></div>
@@ -345,56 +309,13 @@
     </div>
   </section>
 
-  <section class="wrap" id="about" aria-labelledby="about-heading">
-    <h2 id="about-heading"><span class="tri" aria-hidden="true"></span>About</h2>
-    <p class="sub">Self-taught, and still learning by building things I actually want to use.</p>
-    <div class="about-grid">
-      <figure>
-        <img src="images/mirror4.jpg" alt="Bryan's Raspberry Pi smart mirror mounted on an orange wall" loading="lazy">
-        <figcaption>The smart mirror where it all started.</figcaption>
-      </figure>
-      <div class="about-copy">
-        <h3>It all started from there…</h3>
-        <p>I built a <strong>Raspberry Pi powered smart mirror</strong> to gather all my data into a single space. It's a project where I can practice, learn and see real benefits to my life.</p>
-        <p>Older versions included Twilio integration to send SMS to my brother letting him know what TV shows were released.</p>
 
-        <p class="chip-label">Technologies</p>
-        <ul class="chip-row lime">
-          <li>React</li><li>Redux</li><li>JavaScript</li><li>CSS</li><li>MySQL</li>
-          <li>PHP</li><li>Python</li><li>AWS</li><li>Node.js</li><li>Puppeteer</li><li>git</li>
-        </ul>
-
-        <p class="chip-label">Hobbies</p>
-        <ul class="chip-row"><li>Scootering</li><li>Tennis</li><li>Cycling</li></ul>
-
-        <p class="chip-label">Interests</p>
-        <ul class="chip-row"><li>Marvel</li><li>DC</li><li>Chicken</li><li>Cats</li><li>Beagles</li><li>Metal</li></ul>
-
-        <p class="chip-label">Favourite bands</p>
-        <ul class="chip-row"><li>Parkway Drive</li><li>Blink-182</li><li>Venues</li><li>Wednesday 13</li></ul>
-      </div>
-    </div>
-    <div class="duo">
-      <img src="images/scooter.jpg" alt="Bryan scootering at a skate park" loading="lazy">
-      <img src="images/fullwidth.jpg" alt="Cycling peloton racing down a tree-lined avenue at sunset" loading="lazy">
-    </div>
-  </section>
-
-  <div class="contact" id="contact">
-    <div class="wrap contact-inner">
-      <h2><span class="tri" aria-hidden="true"></span>Hey there</h2>
-      <p>Want to talk projects, cycling routes, or why every Strava effort deserves a kudo? My inbox is open.</p>
-      <div class="cta">
-        <a class="btn btn-lime" href="mailto:cookbryan94@gmail.com?subject=Hey%20There">Email Bryan</a>
-        <button class="btn btn-outline" id="copyEmail" type="button">Copy cookbryan94@gmail.com</button>
-        <a class="btn btn-white" href="https://github.com/bryancook94" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-    </div>
     <div class="wrap">
       <footer>
         <span class="spacer"><span class="tri" aria-hidden="true"></span> Bryan Cook · <span id="year"></span></span>
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
+        <a href="#viewer">3D Model Viewer</a>
+        <a href="#games">Games</a>
+        <a href="https://johnschubert.com" target="_blank" rel="noopener">johnschubert.com ↗</a>
         <a href="https://github.com/bryancook94/bryancook94.github.io" target="_blank" rel="noopener">Site source ↗</a>
       </footer>
     </div>
@@ -480,18 +401,46 @@
     a.addEventListener("click", function(){ setFilter(a.getAttribute("data-filter-link") === "games" ? "game" : "all"); });
   });
 
-  /* ---- copy email ---- */
-  var copyBtn = document.getElementById("copyEmail");
-  copyBtn.addEventListener("click", function(){
-    var email = "cookbryan94@gmail.com";
-    function done(){ copyBtn.textContent = "Copied ✓"; setTimeout(function(){ copyBtn.textContent = "Copy " + email; }, 2200); }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(email).then(done, function(){ copyBtn.textContent = email; });
-    } else {
-      copyBtn.textContent = email;
-    }
-  });
 })();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+const mount=document.getElementById('viewerMount'), status=document.getElementById('viewerStatus');
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2)); mount.appendChild(renderer.domElement);
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x0a0f0a);
+const camera=new THREE.PerspectiveCamera(45,1,0.1,1000); camera.position.set(3.2,2.2,4.2);
+const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x1a331a,1.6));
+const key=new THREE.DirectionalLight(0xffffff,2.2); key.position.set(4,6,5); scene.add(key);
+scene.add(new THREE.GridHelper(8,16,0x2ee66b,0x1d3a24));
+let model=new THREE.Mesh(new THREE.TorusKnotGeometry(1,0.32,180,28),new THREE.MeshStandardMaterial({color:0x2ee66b,roughness:0.35,metalness:0.15}));
+scene.add(model);
+function resize(){const w=mount.clientWidth,h=mount.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+addEventListener('resize',resize); resize();
+renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
+function frame(obj){const box=new THREE.Box3().setFromObject(obj),c=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3()).length()||2;obj.position.sub(c);camera.position.set(size*0.75,size*0.5,size*0.95);controls.target.set(0,0,0);controls.update();}
+async function load(file){const ext=file.name.split('.').pop().toLowerCase(),url=URL.createObjectURL(file);try{let obj;
+ if(ext==='glb'||ext==='gltf') obj=(await new GLTFLoader().loadAsync(url)).scene;
+ else if(ext==='obj') obj=await new OBJLoader().loadAsync(url);
+ else if(ext==='stl'){const g=await new STLLoader().loadAsync(url);obj=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x2ee66b,roughness:0.4}));}
+ else throw new Error('Use a GLB, glTF, OBJ or STL file.');
+ scene.remove(model); model=obj; scene.add(model); frame(model); status.textContent=file.name;
+}catch(e){status.textContent='Could not open that model: '+e.message;}finally{URL.revokeObjectURL(url);}}
+document.getElementById('modelFile').addEventListener('change',e=>{if(e.target.files[0])load(e.target.files[0]);});
+mount.addEventListener('dragover',e=>e.preventDefault());
+mount.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.files[0])load(e.dataTransfer.files[0]);});
+document.getElementById('viewerSnapshot').addEventListener('click',()=>{renderer.render(scene,camera);const a=document.createElement('a');a.href=renderer.domElement.toDataURL('image/png');a.download='model-snapshot.png';a.click();});
+document.getElementById('viewerVideo').addEventListener('click',()=>{const type=['video/mp4','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));if(!type){status.textContent='Video recording is not supported in this browser.';return;}
+ const rec=new MediaRecorder(renderer.domElement.captureStream(60),{mimeType:type}),chunks=[],prev=controls.autoRotate,prevSpeed=controls.autoRotateSpeed;
+ controls.autoRotate=true;controls.autoRotateSpeed=15;rec.ondataavailable=e=>chunks.push(e.data);
+ rec.onstop=()=>{controls.autoRotate=prev;controls.autoRotateSpeed=prevSpeed;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type}));a.download='model-rotation.'+(type.includes('mp4')?'mp4':'webm');a.click();};
+ status.textContent='Recording one rotation…';rec.start();setTimeout(()=>{rec.stop();status.textContent='Video saved — one full rotation.';},4000);});
 </script>
 </body>
 </html>
