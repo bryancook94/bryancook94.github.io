@@ -319,6 +319,273 @@
 
 
 
+
+  <section class="wrap" id="story-builder" aria-labelledby="story-heading">
+    <h2 id="story-heading">AI Story Builder</h2>
+    <p class="sub">Combine photos into a single Instagram graphic — draw angled lines on the black canvas to divide it up, tap each section to upload a photo, drag to move it, pinch or scroll to zoom, and set each section to normal, greyscale or blurry.</p>
+    <div class="code-panel" style="padding:16px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+        <button class="btn btn-lime" id="sb-drawMode" type="button" aria-pressed="true">✏️ Draw lines</button>
+        <button class="btn btn-ghost" id="sb-photoMode" type="button" aria-pressed="false">🖼️ Add photos</button>
+        <button class="btn btn-ghost" id="sb-undoLine" type="button">Undo line</button>
+        <button class="btn btn-ghost" id="sb-clearAll" type="button">Clear</button>
+        <label>Size <select id="sb-sizeSelect"><option value="1080x1080">Square 1080×1080</option><option value="1080x1350">Portrait 1080×1350</option><option value="1080x1920" selected>Story 1080×1920</option></select></label>
+      </div>
+      <div style="display:flex;justify-content:center;background:#000;border-radius:16px;padding:10px">
+        <canvas id="sb-canvas" width="1080" height="1920" style="max-width:100%;max-height:68vh;width:auto;height:auto;background:#000;border-radius:8px;touch-action:none;cursor:crosshair" aria-label="Story canvas"></canvas>
+      </div>
+      <p id="sb-status" role="status" style="opacity:.85"></p>
+      <input id="sb-photoInput" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px;overflow:hidden">
+      <h3 id="sb-sectionTitle" style="margin:14px 0 10px">No section selected</h3>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+        <button class="btn btn-ghost sb-effect" data-effect="normal" type="button">Normal</button>
+        <button class="btn btn-ghost sb-effect" data-effect="grayscale" type="button">Greyscale</button>
+        <button class="btn btn-ghost sb-effect" data-effect="blur" type="button">Blurry</button>
+        <label for="sb-photoInput" class="btn btn-lime" id="sb-replacePhoto">Upload photo</label>
+        <button class="btn btn-ghost" id="sb-removePhoto" type="button">Remove photo</button>
+      </div>
+      <button class="btn btn-lime" id="sb-download" type="button" style="width:100%;padding:15px;font-weight:700">Download PNG</button>
+    </div>
+  </section>
+<script>
+(function(){
+'use strict';
+const canvas=document.getElementById('sb-canvas');
+const ctx=canvas.getContext('2d');
+const statusEl=document.getElementById('sb-status');
+const photoInput=document.getElementById('sb-photoInput');
+let W=canvas.width,H=canvas.height;
+let mode='draw';
+let sections=[]; // {poly:[[x,y]...], img:Image|null, effect:'normal'|'grayscale'|'blur'}
+let lines=[];    // {a:[x,y],b:[x,y]}
+let selected=-1;
+let dragStart=null,dragNow=null;
+
+function resetSections(){
+  sections=[{poly:[[0,0],[W,0],[W,H],[0,H]],img:null,effect:'normal',zoom:1,ox:0,oy:0}];
+  lines=[];selected=-1;updateSectionUI();draw();
+}
+function setStatus(t){statusEl.textContent=t;}
+function setMode(m){
+  mode=m;
+  document.getElementById('sb-drawMode').setAttribute('aria-pressed',String(m==='draw'));
+  document.getElementById('sb-photoMode').setAttribute('aria-pressed',String(m==='photo'));
+  canvas.style.cursor=m==='draw'?'crosshair':'pointer';
+  setStatus(m==='draw'
+    ?'Draw mode: drag across the canvas to draw a dividing line at any angle.'
+    :'Photo mode: tap a section to upload a photo for it.');
+}
+document.getElementById('sb-drawMode').addEventListener('click',()=>setMode('draw'));
+document.getElementById('sb-photoMode').addEventListener('click',()=>setMode('photo'));
+
+// --- geometry: split polygons by an infinite line through a,b ---
+function side(p,a,b){return (b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);}
+function intersect(p,q,a,b){
+  const d1=side(p,a,b),d2=side(q,a,b),t=d1/(d1-d2);
+  return [p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+}
+function clipHalf(poly,a,b,keepPositive){
+  const out=[];
+  for(let i=0;i<poly.length;i++){
+    const p=poly[i],q=poly[(i+1)%poly.length];
+    const sp=side(p,a,b),sq=side(q,a,b);
+    const inp=keepPositive?sp>=0:sp<=0, inq=keepPositive?sq>=0:sq<=0;
+    if(inp)out.push(p);
+    if(inp!==inq)out.push(intersect(p,q,a,b));
+  }
+  return out;
+}
+function polyArea(poly){
+  let s=0;for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length];s+=p[0]*q[1]-q[0]*p[1];}
+  return Math.abs(s/2);
+}
+function applyLine(a,b){
+  const next=[];
+  for(const s of sections){
+    const pos=clipHalf(s.poly,a,b,true),neg=clipHalf(s.poly,a,b,false);
+    if(polyArea(pos)>50&&polyArea(neg)>50){
+      next.push({poly:pos,img:s.img,effect:s.effect,zoom:s.zoom||1,ox:s.ox||0,oy:s.oy||0});
+      next.push({poly:neg,img:s.img,effect:s.effect,zoom:s.zoom||1,ox:s.ox||0,oy:s.oy||0});
+    }else next.push(s);
+  }
+  sections=next;lines.push({a,b});selected=-1;updateSectionUI();
+}
+function pointInPoly(pt,poly){
+  let inside=false;
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+    const xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];
+    if(((yi>pt[1])!==(yj>pt[1]))&&(pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi))inside=!inside;
+  }
+  return inside;
+}
+function bbox(poly){
+  const xs=poly.map(p=>p[0]),ys=poly.map(p=>p[1]);
+  return {x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys)};
+}
+
+// --- drawing ---
+function draw(forExport){
+  ctx.save();ctx.filter='none';
+  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  sections.forEach((s,i)=>{
+    ctx.save();
+    ctx.beginPath();
+    s.poly.forEach((p,j)=>j?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
+    ctx.closePath();ctx.clip();
+    if(s.img){
+      const bb=bbox(s.poly);
+      const scale=Math.max(bb.w/s.img.naturalWidth,bb.h/s.img.naturalHeight)*(s.zoom||1);
+      const dw=s.img.naturalWidth*scale,dh=s.img.naturalHeight*scale;
+      const dx=bb.x+(bb.w-dw)/2+(s.ox||0),dy=bb.y+(bb.h-dh)/2+(s.oy||0);
+      ctx.filter=s.effect==='grayscale'?'grayscale(1)':s.effect==='blur'?'blur(18px)':'none';
+      // draw slightly larger when blurred so edges stay covered
+      const pad=s.effect==='blur'?40:0;
+      ctx.drawImage(s.img,dx-pad,dy-pad,dw+pad*2,dh+pad*2);
+    }else{
+      ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+      if(!forExport){
+        const bb=bbox(s.poly);
+        ctx.fillStyle='rgba(46,230,107,.55)';
+        ctx.font=`600 ${Math.max(28,Math.min(54,bb.w/6))}px system-ui`;
+        ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillText(String(i+1),bb.x+bb.w/2,bb.y+bb.h/2);
+      }
+    }
+    ctx.restore();
+    if(!forExport&&i===selected){
+      ctx.beginPath();
+      s.poly.forEach((p,j)=>j?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
+      ctx.closePath();ctx.strokeStyle='#2ee66b';ctx.lineWidth=6;ctx.stroke();
+    }
+  });
+  // dividing lines
+  ctx.strokeStyle=forExport?'#000':'#2ee66b';
+  ctx.lineWidth=forExport?10:5;
+  for(const l of lines){
+    // extend segment across whole canvas
+    const dx=l.b[0]-l.a[0],dy=l.b[1]-l.a[1],len=Math.hypot(dx,dy)||1;
+    const ex=dx/len*(W+H),ey=dy/len*(W+H);
+    ctx.beginPath();ctx.moveTo(l.a[0]-ex,l.a[1]-ey);ctx.lineTo(l.a[0]+ex,l.a[1]+ey);ctx.stroke();
+  }
+  if(dragStart&&dragNow&&!forExport){
+    ctx.strokeStyle='#b7ffce';ctx.lineWidth=5;ctx.setLineDash([18,14]);
+    ctx.beginPath();ctx.moveTo(dragStart[0],dragStart[1]);ctx.lineTo(dragNow[0],dragNow[1]);ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  ctx.restore();
+}
+
+// --- pointer ---
+function canvasPoint(e){
+  const r=canvas.getBoundingClientRect();
+  return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height];
+}
+const pointers=new Map();let pinchDist=0,moveLast=null,moved=false;
+canvas.addEventListener('pointerdown',e=>{
+  const pt=canvasPoint(e);
+  if(mode==='draw'){dragStart=pt;dragNow=pt;canvas.setPointerCapture(e.pointerId);return;}
+  const idx=sections.findIndex(s=>pointInPoly(pt,s.poly));
+  if(idx>=0){selected=idx;updateSectionUI();draw();}
+  pointers.set(e.pointerId,pt);canvas.setPointerCapture(e.pointerId);
+  moveLast=pt;moved=false;
+  if(pointers.size===2){const pts=[...pointers.values()];pinchDist=Math.hypot(pts[0][0]-pts[1][0],pts[0][1]-pts[1][1]);}
+});
+canvas.addEventListener('pointermove',e=>{
+  if(dragStart){dragNow=canvasPoint(e);draw();return;}
+  if(mode!=='photo'||selected<0||!pointers.has(e.pointerId))return;
+  const pt=canvasPoint(e);pointers.set(e.pointerId,pt);
+  const s=sections[selected];if(!s.img)return;
+  if(pointers.size===2){
+    const pts=[...pointers.values()];const d=Math.hypot(pts[0][0]-pts[1][0],pts[0][1]-pts[1][1]);
+    if(pinchDist>0){s.zoom=Math.min(5,Math.max(1,(s.zoom||1)*d/pinchDist));moved=true;draw();}
+    pinchDist=d;
+  }else if(moveLast){
+    const dx=pt[0]-moveLast[0],dy=pt[1]-moveLast[1];
+    if(Math.hypot(dx,dy)>2)moved=true;
+    s.ox=(s.ox||0)+dx;s.oy=(s.oy||0)+dy;draw();
+  }
+  moveLast=pt;
+});
+canvas.addEventListener('wheel',e=>{
+  if(mode!=='photo'||selected<0||!sections[selected].img)return;
+  e.preventDefault();
+  const s=sections[selected];
+  s.zoom=Math.min(5,Math.max(1,(s.zoom||1)*(e.deltaY<0?1.08:0.92)));draw();
+},{passive:false});
+canvas.addEventListener('pointerup',e=>{
+  if(mode==='photo'){
+    pointers.delete(e.pointerId);pinchDist=0;moveLast=null;
+    if(!moved&&selected>=0&&!sections[selected].img)photoInput.click();
+    return;
+  }
+  if(!dragStart)return;
+  const end=canvasPoint(e);
+  if(Math.hypot(end[0]-dragStart[0],end[1]-dragStart[1])>30){
+    applyLine(dragStart,end);
+    setStatus(`Canvas divided into ${sections.length} section${sections.length===1?'':'s'}. Draw more lines, or switch to Add photos.`);
+  }
+  dragStart=null;dragNow=null;draw();
+});
+
+// --- photo upload ---
+photoInput.addEventListener('change',()=>{
+  const file=photoInput.files[0];photoInput.value='';
+  if(!file||selected<0)return;
+  const img=new Image();
+  img.onload=()=>{sections[selected].img=img;sections[selected].zoom=1;sections[selected].ox=0;sections[selected].oy=0;draw();setStatus(`Photo added to section ${selected+1}. Choose Normal, Greyscale or Blurry below.`);};
+  img.src=URL.createObjectURL(file);
+});
+document.getElementById('sb-replacePhoto').addEventListener('click',e=>{
+  if(selected<0){e.preventDefault();setStatus('Tap a section in Add photos mode first.');setMode('photo');}
+});
+document.getElementById('sb-removePhoto').addEventListener('click',()=>{
+  if(selected>=0){sections[selected].img=null;draw();}
+});
+
+// --- section effect controls ---
+function updateSectionUI(){
+  document.getElementById('sb-sectionTitle').textContent=
+    selected>=0?`Section ${selected+1} of ${sections.length}`:'No section selected';
+  document.querySelectorAll('.sb-effect').forEach(btn=>{
+    btn.classList.toggle('active',selected>=0&&sections[selected].effect===btn.dataset.effect);
+  });
+}
+document.querySelectorAll('.sb-effect').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    if(selected<0){setStatus('Select a section first — switch to Add photos and tap one.');return;}
+    sections[selected].effect=btn.dataset.effect;updateSectionUI();draw();
+  });
+});
+
+// --- toolbar ---
+document.getElementById('sb-undoLine').addEventListener('click',()=>{
+  if(!lines.length)return;
+  const keep=lines.slice(0,-1);
+  const saved=sections; // photos/effects reset on undo for simplicity
+  resetSections();
+  for(const l of keep)applyLine(l.a,l.b);
+  draw();setStatus('Last line removed. Photos need re-adding after undo.');
+});
+document.getElementById('sb-clearAll').addEventListener('click',()=>{resetSections();setMode('draw');});
+document.getElementById('sb-sizeSelect').addEventListener('change',e=>{
+  const [w,h]=e.target.value.split('x').map(Number);
+  W=w;H=h;canvas.width=w;canvas.height=h;resetSections();
+});
+document.getElementById('sb-download').addEventListener('click',()=>{
+  draw(true);
+  const a=document.createElement('a');
+  a.download='ai-story-builder.png';
+  a.href=canvas.toDataURL('image/png');
+  a.click();
+  draw();
+  setStatus('Downloaded ai-story-builder.png — ready for Instagram.');
+});
+
+resetSections();setMode('draw');
+
+})();
+</script>
+
     <div class="wrap">
       <footer>
         <span class="spacer">Bryan Cook · <span id="year"></span></span>
