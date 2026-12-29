@@ -269,9 +269,9 @@
     <div class="code-panel" style="padding:16px">
       <div id="viewerMount" style="height:min(62vh,560px);border-radius:16px;overflow:hidden;background:#0a0f0a">
         <div style="position:absolute;right:12px;bottom:12px;z-index:5;display:grid;grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px);gap:4px">
-          <span></span><button type="button" class="btn btn-ghost rot-btn" data-rot="up" aria-label="Rotate up" style="padding:0">▲</button><span></span>
-          <button type="button" class="btn btn-ghost rot-btn" data-rot="left" aria-label="Rotate left" style="padding:0">◀</button><span></span><button type="button" class="btn btn-ghost rot-btn" data-rot="right" aria-label="Rotate right" style="padding:0">▶</button>
-          <span></span><button type="button" class="btn btn-ghost rot-btn" data-rot="down" aria-label="Rotate down" style="padding:0">▼</button><span></span>
+          <span></span><button type="button" class="btn btn-ghost rot-btn" data-rot="up" aria-label="Rotate up" style="padding:0;display:flex;align-items:center;justify-content:center;line-height:1;text-align:center">▲</button><span></span>
+          <button type="button" class="btn btn-ghost rot-btn" data-rot="left" aria-label="Rotate left" style="padding:0;display:flex;align-items:center;justify-content:center;line-height:1;text-align:center">◀</button><span></span><button type="button" class="btn btn-ghost rot-btn" data-rot="right" aria-label="Rotate right" style="padding:0;display:flex;align-items:center;justify-content:center;line-height:1;text-align:center">▶</button>
+          <span></span><button type="button" class="btn btn-ghost rot-btn" data-rot="down" aria-label="Rotate down" style="padding:0;display:flex;align-items:center;justify-content:center;line-height:1;text-align:center">▼</button><span></span>
         </div>
       </div>
       <h3 id="viewerName" style="margin:18px 0 2px">Cone</h3>
@@ -701,7 +701,7 @@ document.getElementById('viewerGrid').addEventListener('click',e=>{grid.visible=
 document.getElementById('viewerReset').addEventListener('click',()=>frame(model));
 async function loadGallery(file,name){status.textContent='Loading '+name+'…';try{const buf=await (await fetch(file)).arrayBuffer();const geo=new STLLoader().parse(buf);geo.computeVertexNormals();const obj=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:document.getElementById('modelColour').value,roughness:0.35,metalness:0.15}));scene.remove(model);model=obj;scene.add(model);frame(model);updateStats(name);status.textContent=name+' loaded — drag to rotate, scroll or pinch to zoom.';}catch(e){status.textContent='Could not load '+name+'.';}}
 document.getElementById('viewerSample').addEventListener('click',()=>loadGallery('models/Cone.stl','Cone'));
-document.querySelectorAll('.rot-btn').forEach(b=>b.addEventListener('click',()=>{const a=Math.PI/12;if(b.dataset.rot==='left')model.rotation.y-=a;if(b.dataset.rot==='right')model.rotation.y+=a;if(b.dataset.rot==='up')model.rotation.x-=a;if(b.dataset.rot==='down')model.rotation.x+=a;}));
+document.querySelectorAll('.rot-btn').forEach(b=>b.addEventListener('click',()=>{const a=Math.PI/2;if(b.dataset.rot==='left')model.rotation.y-=a;if(b.dataset.rot==='right')model.rotation.y+=a;if(b.dataset.rot==='up')model.rotation.x-=a;if(b.dataset.rot==='down')model.rotation.x+=a;}));
 loadGallery('models/Cone.stl','Cone');
 
 document.querySelectorAll('.gallery-model').forEach(btn=>btn.addEventListener('click',async()=>{
