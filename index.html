@@ -200,8 +200,8 @@
   footer a:hover{color:var(--lime-bright)}
   footer .spacer{margin-right:auto;display:flex;align-items:center;gap:10px}
 
-#viewerMount{border:2px solid #2ee66b;box-sizing:border-box}
-#sb-canvas{border:2px solid #2ee66b;box-sizing:border-box}
+#viewerMount{border:1px solid rgba(200,200,200,.45);box-sizing:border-box;position:relative}
+#sb-canvas{border:1px solid rgba(200,200,200,.45);box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -267,8 +267,14 @@
     <h2 id="viewer-heading"><span style="display:inline-flex;vertical-align:-6px;color:#a3e635"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7 21 7.8v8.4l-9 5.1-9-5.1V7.8Z"/><path d="M3.2 7.9 12 13l8.8-5.1M12 13v8.2"/></svg></span> AI 3D Model Viewer</h2>
     <p class="sub">Open a GLB, glTF, OBJ or STL model in your browser — drag to rotate, scroll or pinch to zoom. Nothing is uploaded.</p>
     <div class="code-panel" style="padding:16px">
-      <div id="viewerMount" style="height:min(62vh,560px);border-radius:16px;overflow:hidden;background:#0a0f0a"></div>
-      <h3 id="viewerName" style="margin:18px 0 2px">Sample model — torus knot</h3>
+      <div id="viewerMount" style="height:min(62vh,560px);border-radius:16px;overflow:hidden;background:#0a0f0a">
+        <div style="position:absolute;right:12px;bottom:12px;z-index:5;display:grid;grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px);gap:4px">
+          <span></span><button type="button" class="btn btn-ghost rot-btn" data-rot="up" aria-label="Rotate up" style="padding:0">▲</button><span></span>
+          <button type="button" class="btn btn-ghost rot-btn" data-rot="left" aria-label="Rotate left" style="padding:0">◀</button><span></span><button type="button" class="btn btn-ghost rot-btn" data-rot="right" aria-label="Rotate right" style="padding:0">▶</button>
+          <span></span><button type="button" class="btn btn-ghost rot-btn" data-rot="down" aria-label="Rotate down" style="padding:0">▼</button><span></span>
+        </div>
+      </div>
+      <h3 id="viewerName" style="margin:18px 0 2px">Cone</h3>
       <p id="viewerStats" style="opacity:.75;margin:0 0 14px">1 mesh</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px">
         <button class="btn btn-lime" id="viewerSnapshot" type="button">Save snapshot</button>
@@ -276,7 +282,7 @@
       </div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px">
         <label class="btn btn-lime" style="cursor:pointer">Open model…<input id="modelFile" type="file" accept=".glb,.gltf,.obj,.stl" hidden></label>
-        <button class="btn btn-ghost" id="viewerSample" type="button">Sample model</button>
+        <button class="btn btn-ghost" id="viewerSample" type="button">Cone</button>
         <button class="btn btn-ghost" id="viewerReset" type="button">Reset view</button>
       </div>
       <label style="display:flex;justify-content:center;align-items:center;gap:16px;padding:14px;border:1px solid rgba(255,255,255,.18);border-radius:999px;margin-bottom:12px">Model colour <input id="modelColour" type="color" value="#2ee66b" style="width:64px;height:34px;border:0;background:none;cursor:pointer"></label>
@@ -677,8 +683,7 @@ const controls=new OrbitControls(camera,renderer.domElement); controls.enableDam
 scene.add(new THREE.HemisphereLight(0xffffff,0x1a331a,1.6));
 const key=new THREE.DirectionalLight(0xffffff,2.2); key.position.set(4,6,5); scene.add(key);
 const grid=new THREE.GridHelper(8,16,0x2ee66b,0x1d3a24); scene.add(grid);
-let model=new THREE.Mesh(new THREE.TorusKnotGeometry(1,0.32,180,28),new THREE.MeshStandardMaterial({color:0x2ee66b,roughness:0.35,metalness:0.15}));
-scene.add(model); updateStats('Sample model — torus knot');
+let model=new THREE.Group(); scene.add(model);
 function resize(){const w=mount.clientWidth,h=mount.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
 addEventListener('resize',resize); resize();
 renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
@@ -694,7 +699,10 @@ document.getElementById('viewerRotate').addEventListener('click',e=>{controls.au
 document.getElementById('viewerWireframe').addEventListener('click',e=>{let on=e.currentTarget.getAttribute('aria-pressed')!=='true';model.traverse(o=>{if(o.isMesh)o.material.wireframe=on;});setToggle(e.currentTarget,on);});
 document.getElementById('viewerGrid').addEventListener('click',e=>{grid.visible=!grid.visible;setToggle(e.currentTarget,grid.visible);});
 document.getElementById('viewerReset').addEventListener('click',()=>frame(model));
-document.getElementById('viewerSample').addEventListener('click',()=>{scene.remove(model);model=new THREE.Mesh(new THREE.TorusKnotGeometry(1,0.32,180,28),new THREE.MeshStandardMaterial({color:document.getElementById('modelColour').value,roughness:0.35,metalness:0.15}));scene.add(model);frame(model);updateStats('Sample model — torus knot');});
+async function loadGallery(file,name){status.textContent='Loading '+name+'…';try{const buf=await (await fetch(file)).arrayBuffer();const geo=new STLLoader().parse(buf);geo.computeVertexNormals();const obj=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:document.getElementById('modelColour').value,roughness:0.35,metalness:0.15}));scene.remove(model);model=obj;scene.add(model);frame(model);updateStats(name);status.textContent=name+' loaded — drag to rotate, scroll or pinch to zoom.';}catch(e){status.textContent='Could not load '+name+'.';}}
+document.getElementById('viewerSample').addEventListener('click',()=>loadGallery('models/Cone.stl','Cone'));
+document.querySelectorAll('.rot-btn').forEach(b=>b.addEventListener('click',()=>{const a=Math.PI/12;if(b.dataset.rot==='left')model.rotation.y-=a;if(b.dataset.rot==='right')model.rotation.y+=a;if(b.dataset.rot==='up')model.rotation.x-=a;if(b.dataset.rot==='down')model.rotation.x+=a;}));
+loadGallery('models/Cone.stl','Cone');
 
 document.querySelectorAll('.gallery-model').forEach(btn=>btn.addEventListener('click',async()=>{
  const status=document.getElementById('viewerStatus'); status.textContent='Loading '+btn.dataset.name+'…';
