@@ -1,17 +1,17 @@
 <!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ear Stretcher Designer</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#fdfcfa;color:#3d3833}
-header{padding:18px 20px;border-bottom:1px solid #eee5dc}
-h1{margin:0;font-size:24px}.sub{color:#9a8f85;margin:4px 0 0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f4faf5;color:#2e3d31}
+header{padding:18px 20px;background:#e3f2e4;border-bottom:1px solid #cfe6d2}
+h1{margin:0;font-size:24px}.sub{color:#5f7a64;margin:4px 0 0}
 main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:16px}
-.card{background:#fff;border:1px solid #eee5dc;box-shadow:0 2px 14px rgba(180,160,140,.12);border-radius:16px;padding:16px}
-canvas.draw{width:100%;height:260px;background:#fffaf4;border:1px solid rgba(200,200,200,.45);border-radius:12px;touch-action:none}
-#view{height:420px;border:1px solid rgba(200,200,200,.45);border-radius:12px;overflow:hidden;background:#fffaf4;position:relative}
-button,.btn{background:#f2c9bb;color:#5b3a2e;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
-button.ghost{background:#fff;color:#6b5d52;border:1px solid #e3d5c8}
+.card{background:#fff;border:1px solid #d7ead9;box-shadow:0 2px 14px rgba(120,170,130,.14);border-radius:16px;padding:16px}
+canvas.draw{width:100%;height:260px;background:#eef7ef;border:1px solid rgba(200,200,200,.45);border-radius:12px;touch-action:none}
+#view{height:420px;border:1px solid rgba(200,200,200,.45);border-radius:12px;overflow:hidden;background:#eef7ef;position:relative}
+button,.btn{background:#a8d8b0;color:#21402a;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
+button.ghost{background:#eef7ef;color:#3c5a43;border:1px solid #cfe6d2}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
-input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #e3d5c8;background:#fff;color:#3d3833}
+input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #cfe6d2;background:#fff;color:#2e3d31}
 label{display:block;margin:12px 0 6px;font-weight:600}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
 #layerWrap{display:flex;gap:16px;align-items:stretch}
@@ -22,21 +22,24 @@ small{opacity:.75}
 </style></head><body>
 <header><h1>Ear Stretcher Designer</h1><p class="sub">Custom 3D printed</p></header>
 <main>
+<section class="card" style="background:#e3f2e4"><h2>Design your own ear stretchers</h2>
+<p>This is a custom 3D-printing studio for ear stretchers. You design the piece, we print it in your colours.</p>
+<p><b>How to use it:</b> 1) Draw the profile — the cross-section shape — or pick a preset and your gauge. 2) Draw the path that profile follows, or use a ring. 3) Check the 3D preview, choose single or a mirrored pair, and drag the vertical colour bar to set which print layers are which colour. 4) Add any instructions and supporting photos, then send your order enquiry. Drawing with your thumb? Use <b>Smooth</b> to turn a wobbly sketch into a flowing curve, or <b>Straighten</b> to snap it into clean straight connected lines.</p></section>
 <section class="card"><h2>1. Draw your profile</h2><p><small>Draw the cross-section shape. It closes automatically.</small></p>
 <canvas id="profile" class="draw"></canvas>
-<div class="row"><button class="ghost" id="profileClear">Clear profile</button><button class="ghost" data-preset="circle">Circle</button><button class="ghost" data-preset="teardrop">Teardrop</button><button class="ghost" data-preset="star">Star</button>
-<label style="margin:0">Gauge <select id="gauge" style="width:auto"><option value="4">6g · 4mm</option><option value="5">4g · 5mm</option><option value="6">2g · 6mm</option><option value="8">0g · 8mm</option><option value="10">00g · 10mm</option><option value="12" selected>12mm</option><option value="14">14mm</option><option value="16">16mm</option><option value="19">19mm</option><option value="22">22mm</option><option value="25">25mm</option><option value="30">30mm</option></select></label><span id="gaugeVis" aria-hidden="true" style="display:inline-block;border:2px solid #e08e79;border-radius:50%;vertical-align:middle"></span></div></section>
+<div class="row"><button class="ghost" id="profileClear">Clear profile</button><button class="ghost" id="profileSmooth">Smooth</button><button class="ghost" id="profileStraight">Straighten</button><button class="ghost" data-preset="circle">Circle</button><button class="ghost" data-preset="teardrop">Teardrop</button><button class="ghost" data-preset="star">Star</button>
+<label style="margin:0">Gauge <select id="gauge" style="width:auto"><option value="4">6g · 4mm</option><option value="5">4g · 5mm</option><option value="6">2g · 6mm</option><option value="8">0g · 8mm</option><option value="10">00g · 10mm</option><option value="12" selected>12mm</option><option value="14">14mm</option><option value="16">16mm</option><option value="19">19mm</option><option value="22">22mm</option><option value="25">25mm</option><option value="30">30mm</option></select></label><span id="gaugeVis" aria-hidden="true" style="display:inline-block;border:2px solid #4e9a5f;border-radius:50%;vertical-align:middle"></span></div></section>
 
 <section class="card"><h2>2. Define the path</h2><p><small>Draw the path the profile follows (top view), or use a ring.</small></p>
 <canvas id="path" class="draw"></canvas>
-<div class="row"><button class="ghost" id="pathClear">Clear path</button><button class="ghost" id="ring">Ring path</button><button class="ghost" id="straight">Straight path</button>
+<div class="row"><button class="ghost" id="pathClear">Clear path</button><button class="ghost" id="pathSmooth">Smooth</button><button class="ghost" id="pathStraight">Straighten</button><button class="ghost" id="ring">Ring path</button><button class="ghost" id="straight">Straight path</button>
 <label style="margin:0">Length / diameter mm <input id="length" type="range" min="10" max="80" value="36" style="width:140px"></label></div></section>
 
 <section class="card"><h2>3. Preview &amp; colours by layer</h2>
 <div class="grid"><div id="view"></div>
 <div><p><small>Drag vertically on the colour bar to place a colour change. Layers below a stop print in that colour. Tap a stop to select it, then pick a colour.</small></p>
 <div id="layerWrap"><div id="layerBar"></div>
-<div style="flex:1"><label>Selected layer colour <input id="layerColour" type="color" value="#f2c9bb" style="height:48px;padding:4px"></label>
+<div style="flex:1"><label>Selected layer colour <input id="layerColour" type="color" value="#a8d8b0" style="height:48px;padding:4px"></label>
 <div class="row"><button id="addStop">Add colour change</button><button class="ghost" id="removeStop">Remove selected</button></div>
 <p id="layerInfo"></p>
 <div class="row"><button class="ghost" id="singleBtn">Single</button><button id="pairBtn">Pair</button><button id="downloadStl">Download STL</button></div><p id="printCheck"></p></div></div></div></div></section>
@@ -57,7 +60,7 @@ small{opacity:.75}
 <script type="module">
 import * as THREE from 'three';import{OrbitControls}from'three/addons/controls/OrbitControls.js';
 const $=id=>document.getElementById(id);
-function drawCanvas(id,pts,close){const c=$(id),x=c.getContext('2d');const r=c.getBoundingClientRect();c.width=r.width*2;c.height=520;x.scale(2,2);x.strokeStyle='#e08e79';x.lineWidth=3;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0]*r.width,p[1]*260):x.moveTo(p[0]*r.width,p[1]*260));if(close&&pts.length>2)x.closePath();x.stroke();x.fillStyle='#e08e79';pts.forEach(p=>{x.beginPath();x.arc(p[0]*r.width,p[1]*260,4,0,7);x.fill()});}
+function drawCanvas(id,pts,close){const c=$(id),x=c.getContext('2d');const r=c.getBoundingClientRect();c.width=r.width*2;c.height=520;x.scale(2,2);x.strokeStyle='#4e9a5f';x.lineWidth=3;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0]*r.width,p[1]*260):x.moveTo(p[0]*r.width,p[1]*260));if(close&&pts.length>2)x.closePath();x.stroke();x.fillStyle='#4e9a5f';pts.forEach(p=>{x.beginPath();x.arc(p[0]*r.width,p[1]*260,4,0,7);x.fill()});}
 let profile=[],path=[];
 function preset(n){profile=[];for(let i=0;i<28;i++){const a=i/28*Math.PI*2;let r=.32;if(n==='teardrop')r=.26+.14*Math.max(0,Math.sin(a));if(n==='star')r=i%2?.18:.36;profile.push([.5+Math.cos(a)*r,.5+Math.sin(a)*r])}drawCanvas('profile',profile,true);rebuild();}
 function ring(){path=[];for(let i=0;i<40;i++){const a=i/40*Math.PI*2;path.push([.5+Math.cos(a)*.34,.5+Math.sin(a)*.34])}drawCanvas('path',path,true);rebuild();}
@@ -69,7 +72,7 @@ document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>preset(b.dat
 $('profileClear').onclick=()=>{profile=[];drawCanvas('profile',[],true)};$('pathClear').onclick=()=>{path=[];drawCanvas('path',[],false)};
 $('ring').onclick=ring;$('straight').onclick=straight;$('gauge').onchange=rebuild;$('length').oninput=rebuild;
 // layers: stops {at:0..1 from bottom, colour}
-let stops=[{at:0,colour:'#f2c9bb'},{at:.55,colour:'#f5f5f5'}],selected=0;
+let stops=[{at:0,colour:'#a8d8b0'},{at:.55,colour:'#f5f5f5'}],selected=0;
 function colourAt(t){let s=[...stops].sort((a,b)=>a.at-b.at),c=s[0].colour;for(const x of s)if(t>=x.at)c=x.colour;return c}
 function renderLayers(){const bar=$('layerBar');const grad=[...stops].sort((a,b)=>a.at-b.at).map(s=>`${s.colour} ${s.at*100}%`).join(',');bar.style.background=`linear-gradient(to top,${grad})`;bar.innerHTML=stops.map((s,i)=>`<div class="stop" data-i="${i}" style="bottom:calc(${s.at*100}% - 2px);${i===selected?'background:#a3e635':''}"></div>`).join('');
 $('layerInfo').textContent=stops.map(s=>`${Math.round(s.at*100)}% ${s.colour}`).join(' · ');$('layerColour').value=stops[selected].colour;}
@@ -84,7 +87,7 @@ $('removeStop').onclick=()=>{if(stops.length>1){stops.splice(selected,1);selecte
 $('layerColour').oninput=e=>{stops[selected].colour=e.target.value;renderLayers();rebuild()};
 // three
 const mount=$('view'),renderer=new THREE.WebGLRenderer({antialias:true});mount.appendChild(renderer.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color(0xfffaf4);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xeef7ef);
 const camera=new THREE.PerspectiveCamera(45,1,.1,1000);camera.position.set(45,40,60);
 const controls=new OrbitControls(camera,renderer.domElement);controls.autoRotate=true;
 scene.add(new THREE.HemisphereLight(0xffffff,0x223322,1.8));const key=new THREE.DirectionalLight(0xffffff,2);key.position.set(30,50,30);scene.add(key);
@@ -123,5 +126,15 @@ $('downloadStl').onclick=()=>{if(!geometry)return;const p=geometry.attributes.po
 $('photos').onchange=e=>{$('thumbs').innerHTML=[...e.target.files].map(f=>`<img class="thumb" src="${URL.createObjectURL(f)}">`).join('')};
 $('order').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const body=`Name: ${f.get('name')}\nEmail: ${f.get('email')}\nQuantity: ${f.get('qty')}\nGauge: ${$('gauge').selectedOptions[0].text}\nPath length/diameter: ${$('length').value}mm\nColour layers: ${stops.map(s=>Math.round(s.at*100)+'% '+s.colour).join(', ')}\nInstructions: ${f.get('instructions')}\nPhotos: ${[...$('photos').files].map(x=>x.name).join(', ')}`;
  location.href='mailto:?subject='+encodeURIComponent('Ear stretcher order')+'&body='+encodeURIComponent(body);};
+
+function chaikin(pts,closed){let a=pts;for(let it=0;it<3;it++){const o=[];const n=closed?a.length:a.length-1;if(!closed)o.push(a[0]);for(let i=0;i<n;i++){const p=a[i],q=a[(i+1)%a.length];o.push([p[0]*.75+q[0]*.25,p[1]*.75+q[1]*.25],[p[0]*.25+q[0]*.75,p[1]*.25+q[1]*.75])}if(!closed)o.push(a[a.length-1]);a=o}return a}
+function simplify(pts,eps){if(pts.length<3)return pts;const d=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;return Math.abs(dy*p[0]-dx*p[1]+b[0]*a[1]-b[1]*a[0])/L};
+ const rec=(a)=>{if(a.length<3)return a;let mi=0,md=0;for(let i=1;i<a.length-1;i++){const v=d(a[i],a[0],a[a.length-1]);if(v>md){md=v;mi=i}}if(md<=eps)return[a[0],a[a.length-1]];return[...rec(a.slice(0,mi+1)).slice(0,-1),...rec(a.slice(mi))]};
+ // snap angles to 15 degrees between kept points
+ const kept=rec(pts),out=[kept[0]];for(let i=1;i<kept.length;i++){const a=out[out.length-1],b=kept[i];let ang=Math.atan2(b[1]-a[1],b[0]-a[0]);ang=Math.round(ang/(Math.PI/12))*(Math.PI/12);const L=Math.hypot(b[0]-a[0],b[1]-a[1]);out.push([a[0]+Math.cos(ang)*L,a[1]+Math.sin(ang)*L])}return out}
+$('profileSmooth').onclick=()=>{if(profile.length>2){profile=chaikin(profile,true);drawCanvas('profile',profile,true);rebuild()}};
+$('pathSmooth').onclick=()=>{if(path.length>2){path=chaikin(path,false);drawCanvas('path',path,false);rebuild()}};
+$('profileStraight').onclick=()=>{if(profile.length>2){profile=simplify([...profile,profile[0]],.03).slice(0,-1);drawCanvas('profile',profile,true);rebuild()}};
+$('pathStraight').onclick=()=>{if(path.length>2){path=simplify(path,.03);drawCanvas('path',path,false);rebuild()}};
 preset('circle');ring();renderLayers();rebuild();resize();
 </script></body></html>
