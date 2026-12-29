@@ -18,13 +18,5 @@
   {
     "name": "IkeaClothesRail",
     "file": "models/IkeaClothesRail.stl"
-  },
-  {
-    "name": "NFC Tag 2025",
-    "file": "models/NFC-Tag-2025.stl"
-  },
-  {
-    "name": "lockIdea",
-    "file": "models/lockIdea.stl"
   }
 ]
