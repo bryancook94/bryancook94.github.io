@@ -4,36 +4,12 @@
     "file": "models/Alex-Collins-Mounts-2026.stl"
   },
   {
-    "name": "CardHolderMagnet",
-    "file": "models/CardHolderMagnet.stl"
-  },
-  {
-    "name": "CardWand",
-    "file": "models/CardWand.stl"
-  },
-  {
     "name": "Cone",
     "file": "models/Cone.stl"
   },
   {
-    "name": "Cone2026",
-    "file": "models/Cone2026.stl"
-  },
-  {
-    "name": "DartsStand",
-    "file": "models/DartsStand.stl"
-  },
-  {
-    "name": "ESP32 Full1 2026",
-    "file": "models/ESP32_Full1-2026.stl"
-  },
-  {
     "name": "ESP32 Full1",
     "file": "models/ESP32_Full1.stl"
-  },
-  {
-    "name": "GreekColumn",
-    "file": "models/GreekColumn.stl"
   },
   {
     "name": "GreenLantern",
@@ -44,48 +20,8 @@
     "file": "models/IkeaClothesRail.stl"
   },
   {
-    "name": "LampShade",
-    "file": "models/LampShade.stl"
-  },
-  {
-    "name": "MagnetHelmetClip",
-    "file": "models/MagnetHelmetClip.stl"
-  },
-  {
     "name": "NFC Tag 2025",
     "file": "models/NFC-Tag-2025.stl"
-  },
-  {
-    "name": "NFC padelLab",
-    "file": "models/NFC-padelLab.stl"
-  },
-  {
-    "name": "PadelabRacketHolder idea2",
-    "file": "models/PadelabRacketHolder-idea2.stl"
-  },
-  {
-    "name": "PadelabRacketHolder",
-    "file": "models/PadelabRacketHolder.stl"
-  },
-  {
-    "name": "PadelabRacketHolderDoveTail",
-    "file": "models/PadelabRacketHolderDoveTail.stl"
-  },
-  {
-    "name": "Parts",
-    "file": "models/Parts.stl"
-  },
-  {
-    "name": "PhoneClamp",
-    "file": "models/PhoneClamp.stl"
-  },
-  {
-    "name": "SpiralEarPiece",
-    "file": "models/SpiralEarPiece.stl"
-  },
-  {
-    "name": "UnoCard",
-    "file": "models/UnoCard.stl"
   },
   {
     "name": "lockIdea",
