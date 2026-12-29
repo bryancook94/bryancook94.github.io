@@ -288,9 +288,9 @@
       <label style="display:flex;justify-content:center;align-items:center;gap:16px;padding:14px;border:1px solid rgba(255,255,255,.18);border-radius:999px;margin-bottom:12px">Model colour <input id="modelColour" type="color" value="#2ee66b" style="width:64px;height:34px;border:0;background:none;cursor:pointer"></label>
       <label style="display:flex;justify-content:center;align-items:center;gap:16px;padding:14px;border:1px solid rgba(255,255,255,.18);border-radius:999px;margin-bottom:14px">Background <input id="viewerBackground" type="color" value="#0a0f0a" style="width:64px;height:34px;border:0;background:none;cursor:pointer"></label>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px">
-        <button class="btn btn-ghost" id="viewerRotate" type="button" aria-pressed="false">Auto-rotate</button>
-        <button class="btn btn-ghost" id="viewerWireframe" type="button" aria-pressed="false">Wireframe</button>
-        <button class="btn btn-lime" id="viewerGrid" type="button" aria-pressed="true">Floor grid</button>
+        <button class="btn btn-lime" id="viewerRotate" type="button" aria-pressed="true">Auto-rotate</button>
+        <button class="btn btn-lime" id="viewerWireframe" type="button" aria-pressed="true">Wireframe</button>
+        <button class="btn btn-ghost" id="viewerGrid" type="button" aria-pressed="false">Floor grid</button>
       </div>
 
       <h3 style="margin:22px 0 6px">Model gallery</h3>
@@ -679,10 +679,10 @@ const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:tru
 renderer.setPixelRatio(Math.min(devicePixelRatio,2)); mount.appendChild(renderer.domElement);
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0x0a0f0a);
 const camera=new THREE.PerspectiveCamera(45,1,0.1,1000); camera.position.set(3.2,2.2,4.2);
-const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true;
+const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true; controls.autoRotate=true; controls.autoRotateSpeed=2;
 scene.add(new THREE.HemisphereLight(0xffffff,0x1a331a,1.6));
 const key=new THREE.DirectionalLight(0xffffff,2.2); key.position.set(4,6,5); scene.add(key);
-const grid=new THREE.GridHelper(8,16,0x2ee66b,0x1d3a24); scene.add(grid);
+const grid=new THREE.GridHelper(8,16,0x2ee66b,0x1d3a24); grid.visible=false; scene.add(grid);
 let model=new THREE.Group(); scene.add(model);
 function resize(){const w=mount.clientWidth,h=mount.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
 addEventListener('resize',resize); resize();
@@ -699,7 +699,7 @@ document.getElementById('viewerRotate').addEventListener('click',e=>{controls.au
 document.getElementById('viewerWireframe').addEventListener('click',e=>{let on=e.currentTarget.getAttribute('aria-pressed')!=='true';model.traverse(o=>{if(o.isMesh)o.material.wireframe=on;});setToggle(e.currentTarget,on);});
 document.getElementById('viewerGrid').addEventListener('click',e=>{grid.visible=!grid.visible;setToggle(e.currentTarget,grid.visible);});
 document.getElementById('viewerReset').addEventListener('click',()=>frame(model));
-async function loadGallery(file,name){status.textContent='Loading '+name+'…';try{const buf=await (await fetch(file)).arrayBuffer();const geo=new STLLoader().parse(buf);geo.computeVertexNormals();const obj=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:document.getElementById('modelColour').value,roughness:0.35,metalness:0.15}));scene.remove(model);model=obj;scene.add(model);frame(model);updateStats(name);status.textContent=name+' loaded — drag to rotate, scroll or pinch to zoom.';}catch(e){status.textContent='Could not load '+name+'.';}}
+async function loadGallery(file,name){status.textContent='Loading '+name+'…';try{const buf=await (await fetch(file)).arrayBuffer();const geo=new STLLoader().parse(buf);geo.computeVertexNormals();const obj=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:document.getElementById('modelColour').value,roughness:0.35,metalness:0.15,wireframe:document.getElementById('viewerWireframe').getAttribute('aria-pressed')==='true'}));scene.remove(model);model=obj;scene.add(model);frame(model);updateStats(name);status.textContent=name+' loaded — drag to rotate, scroll or pinch to zoom.';}catch(e){status.textContent='Could not load '+name+'.';}}
 document.getElementById('viewerSample').addEventListener('click',()=>loadGallery('models/Cone.stl','Cone'));
 document.querySelectorAll('.rot-btn').forEach(b=>b.addEventListener('click',()=>{const a=Math.PI/2;if(b.dataset.rot==='left')model.rotation.y-=a;if(b.dataset.rot==='right')model.rotation.y+=a;if(b.dataset.rot==='up')model.rotation.x-=a;if(b.dataset.rot==='down')model.rotation.x+=a;}));
 loadGallery('models/Cone.stl','Cone');
@@ -708,7 +708,7 @@ document.querySelectorAll('.gallery-model').forEach(btn=>btn.addEventListener('c
  const status=document.getElementById('viewerStatus'); status.textContent='Loading '+btn.dataset.name+'…';
  try{const buf=await (await fetch(btn.dataset.file)).arrayBuffer();
   const geo=new STLLoader().parse(buf); geo.computeVertexNormals();
-  const obj=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:document.getElementById('modelColour').value,roughness:0.35,metalness:0.15}));
+  const obj=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:document.getElementById('modelColour').value,roughness:0.35,metalness:0.15,wireframe:document.getElementById('viewerWireframe').getAttribute('aria-pressed')==='true'}));
   scene.remove(model); model=obj; scene.add(model); frame(model); updateStats(btn.dataset.name);
   status.textContent=btn.dataset.name+' loaded — drag to rotate, scroll or pinch to zoom.';
   document.getElementById('viewerMount').scrollIntoView({behavior:'smooth',block:'center'});
