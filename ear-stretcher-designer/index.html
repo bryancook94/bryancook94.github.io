@@ -2,14 +2,14 @@
 <title>Ear Stretcher Designer</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f4faf5;color:#2e3d31}
-header{padding:18px 20px;background:#e3f2e4;border-bottom:1px solid #cfe6d2}
+header{padding:18px 20px;background:#e3edfa;border-bottom:1px solid #cfe6d2}
 h1{margin:0;font-size:24px}.sub{color:#5f7a64;margin:4px 0 0}
 main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:16px}
 .card{background:#fff;border:1px solid #d7ead9;box-shadow:0 2px 14px rgba(120,170,130,.14);border-radius:16px;padding:16px}
-canvas.draw{width:100%;height:260px;background:#eef7ef;border:1px solid rgba(200,200,200,.45);border-radius:12px;touch-action:none}
-#view{height:420px;border:1px solid rgba(200,200,200,.45);border-radius:12px;overflow:hidden;background:#eef7ef;position:relative}
-button,.btn{background:#a8d8b0;color:#21402a;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
-button.ghost{background:#eef7ef;color:#3c5a43;border:1px solid #cfe6d2}
+canvas.draw{width:100%;height:260px;background:#eef4fc;border:1px solid rgba(200,200,200,.45);border-radius:12px;touch-action:none}
+#view{height:420px;border:1px solid rgba(200,200,200,.45);border-radius:12px;overflow:hidden;background:#eef4fc;position:relative}
+button,.btn{background:#a9c8ec;color:#21402a;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
+button.ghost{background:#eef4fc;color:#3c5a43;border:1px solid #cfe6d2}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
 input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #cfe6d2;background:#fff;color:#2e3d31}
 label{display:block;margin:12px 0 6px;font-weight:600}
@@ -23,45 +23,45 @@ body{background-color:#ece5dd;background-image:url(background.webp);background-s
 header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;box-shadow:0 2px 10px rgba(90,140,100,.18)}
 .logo{flex:none}.nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 .nav a{padding:7px 12px;border-radius:999px;text-decoration:none;color:#3c5a43;background:#fff;border:1px solid #cfe6d2;font-size:14px}
-.nav a.active{background:#4e9a5f;color:#fff;border-color:#4e9a5f}
-#progress{position:absolute;left:0;bottom:0;height:4px;background:#4e9a5f;width:0}
-input[type=range]{-webkit-appearance:none;appearance:none;height:8px;border-radius:99px;background:linear-gradient(90deg,#a8d8b0,#4e9a5f);outline:none;padding:0;border:0}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid #4e9a5f;box-shadow:0 1px 5px rgba(0,0,0,.2);cursor:pointer}
-input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #4e9a5f;cursor:pointer}
+.nav a.active{background:#4a7fb5;color:#fff;border-color:#4a7fb5}
+#progress{position:absolute;left:0;bottom:0;height:4px;background:#4a7fb5;width:0}
+input[type=range]{-webkit-appearance:none;appearance:none;height:8px;border-radius:99px;background:linear-gradient(90deg,#a9c8ec,#4a7fb5);outline:none;padding:0;border:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid #4a7fb5;box-shadow:0 1px 5px rgba(0,0,0,.2);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #4a7fb5;cursor:pointer}
 
 .card{border-radius:18px 18px 18px 4px;box-shadow:0 1px 2px rgba(0,0,0,.18);border:0;position:relative}
-main>section:nth-child(even){background:#ffe3e0;border-radius:18px 18px 4px 18px;margin-left:24px}
+main>section:nth-child(even){background:#e0ecff;border-radius:18px 18px 4px 18px;margin-left:24px}
 main>section:nth-child(odd){margin-right:24px}
-.card h2{color:#075e54}
-header{background:#075e54;color:#fff}
-header .sub{color:#c8e6c9}
+.card h2{color:#2f5d8a}
+header{background:#2f5d8a;color:#fff}
+header .sub{color:#c9dcf5}
 .nav a{background:rgba(255,255,255,.15);color:#fff;border-color:transparent}
-.nav a.active{background:#25d366;color:#063b2a}
-button,.btn{background:#25d366;color:#063b2a}
-button.ghost{background:#fff;color:#075e54;border-color:#b9dcc0}
+.nav a.active{background:#6aa8e0;color:#173a5e}
+button,.btn{background:#6aa8e0;color:#173a5e}
+button.ghost{background:#fff;color:#2f5d8a;border-color:#b9cfe8}
 
 main>section{margin-left:0;margin-right:0}
 main>section:first-child{background:#fff;border-radius:18px 18px 18px 4px;margin-right:36px}
-main>section:not(:first-child){background:#ffe3e0;border-radius:18px 18px 4px 18px;margin-left:36px}
+main>section:not(:first-child){background:#e0ecff;border-radius:18px 18px 4px 18px;margin-left:36px}
 
 main>section:first-child{border-radius:4px 18px 18px 18px}
 main>section:not(:first-child){border-radius:18px 4px 18px 18px}
 
 main>section{box-shadow:0 2px 8px rgba(0,0,0,.22);border:1px solid rgba(0,0,0,.14)}
-input[type=range]{accent-color:#e57373}
+input[type=range]{accent-color:#6aa8e0}
 </style></head><body>
 <header>
 <div><h1>Ear Stretcher Designer</h1><p class="sub">Custom 3D printed</p></div>
 <nav class="nav"><a href="#s-profile" data-nav>Profile</a><a href="#s-path" data-nav>Path</a><a href="#s-preview" data-nav>Preview</a><a href="#s-order" data-nav>Order</a></nav>
 </header>
 <main>
-<section class="card" style="background:#e3f2e4"><h2>Design your own ear stretchers</h2>
+<section class="card" style="background:#e3edfa"><h2>Design your own ear stretchers</h2>
 <p>This is a custom 3D-printing studio for ear stretchers. You design the piece, we print it in your colours.</p>
 <p><b>How to use it:</b> Draw the profile — the cross-section shape — or pick a preset and your gauge. Draw the path that profile follows, or use a ring. Check the 3D preview, choose single or a mirrored pair, and drag the vertical colour bar to set which print layers are which colour. Add any instructions and supporting photos, then send your order enquiry. Drawing with your thumb? Use <b>Smooth</b> to turn a wobbly sketch into a flowing curve, or <b>Straighten</b> to snap it into clean straight connected lines.</p></section>
 <section class="card"><h2 id="s-profile">Draw your profile</h2><p><small>Draw the cross-section shape. It closes automatically.</small></p>
 <canvas id="profile" class="draw"></canvas>
 <div class="row"><button class="ghost" id="profileClear">Clear profile</button><button class="ghost" id="profileSmooth">Smooth</button><button class="ghost" id="profileStraight">Straighten</button><button class="ghost" data-preset="circle">Circle</button><button class="ghost" data-preset="teardrop">Teardrop</button><button class="ghost" data-preset="star">Star</button>
-<label style="margin:0">Gauge <select id="gauge" style="width:auto"><option value="4">6g · 4mm</option><option value="5">4g · 5mm</option><option value="6">2g · 6mm</option><option value="8">0g · 8mm</option><option value="10">00g · 10mm</option><option value="12" selected>12mm</option><option value="14">14mm</option><option value="16">16mm</option><option value="19">19mm</option><option value="22">22mm</option><option value="25">25mm</option><option value="30">30mm</option></select></label><span id="gaugeVis" aria-hidden="true" style="display:inline-block;border:2px solid #4e9a5f;border-radius:50%;vertical-align:middle"></span></div></section>
+<label style="margin:0">Gauge <select id="gauge" style="width:auto"><option value="4">6g · 4mm</option><option value="5">4g · 5mm</option><option value="6">2g · 6mm</option><option value="8">0g · 8mm</option><option value="10">00g · 10mm</option><option value="12" selected>12mm</option><option value="14">14mm</option><option value="16">16mm</option><option value="19">19mm</option><option value="22">22mm</option><option value="25">25mm</option><option value="30">30mm</option></select></label><span id="gaugeVis" aria-hidden="true" style="display:inline-block;border:2px solid #4a7fb5;border-radius:50%;vertical-align:middle"></span></div></section>
 
 <section class="card"><h2 id="s-path">Define the path</h2><p><small>Draw the path the profile follows (top view), or use a ring.</small></p>
 <canvas id="path" class="draw"></canvas>
@@ -72,7 +72,7 @@ input[type=range]{accent-color:#e57373}
 <div class="grid"><div id="view"></div>
 <div><p><small>Drag vertically on the colour bar to place a colour change. Layers below a stop print in that colour. Tap a stop to select it, then pick a colour.</small></p>
 <div id="layerWrap"><div id="layerBar"></div>
-<div style="flex:1"><label>Selected layer colour <input id="layerColour" type="color" value="#a8d8b0" style="height:48px;padding:4px"></label>
+<div style="flex:1"><label>Selected layer colour <input id="layerColour" type="color" value="#a9c8ec" style="height:48px;padding:4px"></label>
 <div class="row"><button id="addStop">Add colour change</button><button class="ghost" id="removeStop">Remove selected</button></div>
 <p id="layerInfo"></p>
 <div class="row"><button class="ghost" id="singleBtn">Single</button><button id="pairBtn">Pair</button><button id="downloadStl">Download STL</button></div><p id="printCheck"></p></div></div></div></div></section>
@@ -93,7 +93,7 @@ input[type=range]{accent-color:#e57373}
 <script type="module">
 import * as THREE from 'three';import{OrbitControls}from'three/addons/controls/OrbitControls.js';
 const $=id=>document.getElementById(id);
-function drawCanvas(id,pts,close){const c=$(id),x=c.getContext('2d');const r=c.getBoundingClientRect();c.width=r.width*2;c.height=520;x.scale(2,2);x.strokeStyle='#4e9a5f';x.lineWidth=3;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0]*r.width,p[1]*260):x.moveTo(p[0]*r.width,p[1]*260));if(close&&pts.length>2)x.closePath();x.stroke();x.fillStyle='#4e9a5f';pts.forEach(p=>{x.beginPath();x.arc(p[0]*r.width,p[1]*260,4,0,7);x.fill()});}
+function drawCanvas(id,pts,close){const c=$(id),x=c.getContext('2d');const r=c.getBoundingClientRect();c.width=r.width*2;c.height=520;x.scale(2,2);x.strokeStyle='#4a7fb5';x.lineWidth=3;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0]*r.width,p[1]*260):x.moveTo(p[0]*r.width,p[1]*260));if(close&&pts.length>2)x.closePath();x.stroke();x.fillStyle='#4a7fb5';pts.forEach(p=>{x.beginPath();x.arc(p[0]*r.width,p[1]*260,4,0,7);x.fill()});}
 let profile=[],path=[];
 function preset(n){profile=[];for(let i=0;i<28;i++){const a=i/28*Math.PI*2;let r=.32;if(n==='teardrop')r=.26+.14*Math.max(0,Math.sin(a));if(n==='star')r=i%2?.18:.36;profile.push([.5+Math.cos(a)*r,.5+Math.sin(a)*r])}drawCanvas('profile',profile,true);rebuild();}
 function ring(){path=[];for(let i=0;i<40;i++){const a=i/40*Math.PI*2;path.push([.5+Math.cos(a)*.34,.5+Math.sin(a)*.34])}drawCanvas('path',path,true);rebuild();}
@@ -105,7 +105,7 @@ document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>preset(b.dat
 $('profileClear').onclick=()=>{profile=[];drawCanvas('profile',[],true)};$('pathClear').onclick=()=>{path=[];drawCanvas('path',[],false)};
 $('ring').onclick=ring;$('straight').onclick=straight;$('gauge').onchange=rebuild;$('length').oninput=rebuild;
 // layers: stops {at:0..1 from bottom, colour}
-let stops=[{at:0,colour:'#a8d8b0'},{at:.55,colour:'#f5f5f5'}],selected=0;
+let stops=[{at:0,colour:'#a9c8ec'},{at:.55,colour:'#f5f5f5'}],selected=0;
 function colourAt(t){let s=[...stops].sort((a,b)=>a.at-b.at),c=s[0].colour;for(const x of s)if(t>=x.at)c=x.colour;return c}
 function renderLayers(){const bar=$('layerBar');const grad=[...stops].sort((a,b)=>a.at-b.at).map(s=>`${s.colour} ${s.at*100}%`).join(',');bar.style.background=`linear-gradient(to top,${grad})`;bar.innerHTML=stops.map((s,i)=>`<div class="stop" data-i="${i}" style="bottom:calc(${s.at*100}% - 2px);${i===selected?'background:#a3e635':''}"></div>`).join('');
 $('layerInfo').textContent=stops.map(s=>`${Math.round(s.at*100)}% ${s.colour}`).join(' · ');$('layerColour').value=stops[selected].colour;}
@@ -169,5 +169,5 @@ $('profileSmooth').onclick=()=>{if(profile.length>2){profile=chaikin(profile,tru
 $('pathSmooth').onclick=()=>{if(path.length>2){path=chaikin(path,false);drawCanvas('path',path,false);rebuild()}};
 $('profileStraight').onclick=()=>{if(profile.length>2){profile=simplify([...profile,profile[0]],.03).slice(0,-1);drawCanvas('profile',profile,true);rebuild()}};
 $('pathStraight').onclick=()=>{if(path.length>2){path=simplify(path,.03);drawCanvas('path',path,false);rebuild()}};
-function rebuild(){const b=$('rerender');if(b){b.textContent='↻ Re-render (changes pending)';b.style.outline='3px solid #e57373'}}preset('circle');ring();renderLayers();doRebuild();resize();$('rerender').onclick=()=>{doRebuild();$('rerender').textContent='↻ Re-render';$('rerender').style.outline=''};
+function rebuild(){const b=$('rerender');if(b){b.textContent='↻ Re-render (changes pending)';b.style.outline='3px solid #6aa8e0'}}preset('circle');ring();renderLayers();doRebuild();resize();$('rerender').onclick=()=>{doRebuild();$('rerender').textContent='↻ Re-render';$('rerender').style.outline=''};
 </script></body></html>
