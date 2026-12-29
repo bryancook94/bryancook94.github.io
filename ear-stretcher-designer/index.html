@@ -137,7 +137,7 @@ function printability(size,len,prof){const el=$('printCheck');if(!el)return;cons
 document.addEventListener('click',e=>{if(e.target.id==='pairBtn'){pairMode=true;e.target.className='';$('singleBtn').className='ghost';rebuild()}if(e.target.id==='singleBtn'){pairMode=false;e.target.className='';$('pairBtn').className='ghost';rebuild()}});
 function resize(){renderer.setSize(mount.clientWidth,mount.clientHeight);camera.aspect=mount.clientWidth/mount.clientHeight;camera.updateProjectionMatrix()}addEventListener('resize',resize);
 renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera)});
-function rebuild(){if(profile.length<3||path.length<2)return;const size=+$('gauge').value,len=+$('length').value;
+function doRebuild(){if(profile.length<3||path.length<2)return;const size=+$('gauge').value,len=+$('length').value;
  let sm=profile;for(let it=0;it<2;it++){const o=[];for(let i=0;i<sm.length;i++){const a=sm[i],b=sm[(i+1)%sm.length];o.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}sm=o}
  const prof=sm.map(p=>[(p[0]-.5)*size,(p[1]-.5)*size]);
  let sp=path;for(let it=0;it<2&&sp.length>2;it++){const o=[sp[0]];for(let i=0;i<sp.length-1;i++){const a=sp[i],b=sp[i+1];o.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}o.push(sp[sp.length-1]);sp=o}
@@ -169,5 +169,5 @@ $('profileSmooth').onclick=()=>{if(profile.length>2){profile=chaikin(profile,tru
 $('pathSmooth').onclick=()=>{if(path.length>2){path=chaikin(path,false);drawCanvas('path',path,false);rebuild()}};
 $('profileStraight').onclick=()=>{if(profile.length>2){profile=simplify([...profile,profile[0]],.03).slice(0,-1);drawCanvas('profile',profile,true);rebuild()}};
 $('pathStraight').onclick=()=>{if(path.length>2){path=simplify(path,.03);drawCanvas('path',path,false);rebuild()}};
-preset('circle');ring();renderLayers();rebuild();resize();
+function rebuild(){const b=$('rerender');if(b){b.textContent='↻ Re-render (changes pending)';b.style.outline='3px solid #e57373'}}preset('circle');ring();renderLayers();doRebuild();resize();$('rerender').onclick=()=>{doRebuild();$('rerender').textContent='↻ Re-render';$('rerender').style.outline=''};
 </script></body></html>
