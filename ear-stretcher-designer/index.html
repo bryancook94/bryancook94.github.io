@@ -40,10 +40,10 @@ header .sub{color:#c8e6c9}
 button,.btn{background:#25d366;color:#063b2a}
 button.ghost{background:#fff;color:#075e54;border-color:#b9dcc0}
 </style></head><body>
-<header><svg class="logo" width="46" height="46" viewBox="0 0 48 48" aria-label="Ear Stretcher Designer logo"><circle cx="24" cy="24" r="21" fill="#fff" stroke="#4e9a5f" stroke-width="3"/><circle cx="24" cy="24" r="12" fill="none" stroke="#a8d8b0" stroke-width="5"/><circle cx="24" cy="24" r="4.5" fill="#4e9a5f"/><path d="M10 38c5-3 9-3 14 0s9 3 14 0" fill="none" stroke="#4e9a5f" stroke-width="2.5" stroke-linecap="round"/></svg>
+<header>
 <div><h1>Ear Stretcher Designer</h1><p class="sub">Custom 3D printed</p></div>
 <nav class="nav"><a href="#s-profile" data-nav>Profile</a><a href="#s-path" data-nav>Path</a><a href="#s-preview" data-nav>Preview</a><a href="#s-order" data-nav>Order</a></nav>
-<div id="progress"></div></header>
+</header>
 <main>
 <section class="card" style="background:#e3f2e4"><h2>Design your own ear stretchers</h2>
 <p>This is a custom 3D-printing studio for ear stretchers. You design the piece, we print it in your colours.</p>
@@ -160,9 +160,4 @@ $('pathSmooth').onclick=()=>{if(path.length>2){path=chaikin(path,false);drawCanv
 $('profileStraight').onclick=()=>{if(profile.length>2){profile=simplify([...profile,profile[0]],.03).slice(0,-1);drawCanvas('profile',profile,true);rebuild()}};
 $('pathStraight').onclick=()=>{if(path.length>2){path=simplify(path,.03);drawCanvas('path',path,false);rebuild()}};
 preset('circle');ring();renderLayers();rebuild();resize();
-const secs=['s-profile','s-path','s-preview','s-order'];
-function onScroll(){const h=document.documentElement;const max=h.scrollHeight-innerHeight;$('progress').style.width=(max>0?scrollY/max*100:0)+'%';
- let cur=secs[0];secs.forEach(id=>{if($(id).getBoundingClientRect().top<160)cur=id});
- document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));}
-addEventListener('scroll',onScroll,{passive:true});onScroll();
 </script></body></html>
