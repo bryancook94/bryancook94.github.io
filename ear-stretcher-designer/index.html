@@ -25,7 +25,7 @@ small{opacity:.75}
 <section class="card"><h2>1. Draw your profile</h2><p><small>Draw the cross-section shape. It closes automatically.</small></p>
 <canvas id="profile" class="draw"></canvas>
 <div class="row"><button class="ghost" id="profileClear">Clear profile</button><button class="ghost" data-preset="circle">Circle</button><button class="ghost" data-preset="teardrop">Teardrop</button><button class="ghost" data-preset="star">Star</button>
-<label style="margin:0">Size mm <input id="size" type="range" min="4" max="30" value="12" style="width:140px"></label></div></section>
+<label style="margin:0">Gauge <select id="gauge" style="width:auto"><option value="4">6g · 4mm</option><option value="5">4g · 5mm</option><option value="6">2g · 6mm</option><option value="8">0g · 8mm</option><option value="10">00g · 10mm</option><option value="12" selected>12mm</option><option value="14">14mm</option><option value="16">16mm</option><option value="19">19mm</option><option value="22">22mm</option><option value="25">25mm</option><option value="30">30mm</option></select></label><span id="gaugeVis" aria-hidden="true" style="display:inline-block;border:2px solid #e08e79;border-radius:50%;vertical-align:middle"></span></div></section>
 
 <section class="card"><h2>2. Define the path</h2><p><small>Draw the path the profile follows (top view), or use a ring.</small></p>
 <canvas id="path" class="draw"></canvas>
@@ -39,7 +39,7 @@ small{opacity:.75}
 <div style="flex:1"><label>Selected layer colour <input id="layerColour" type="color" value="#f2c9bb" style="height:48px;padding:4px"></label>
 <div class="row"><button id="addStop">Add colour change</button><button class="ghost" id="removeStop">Remove selected</button></div>
 <p id="layerInfo"></p>
-<div class="row"><button id="downloadStl">Download STL</button></div></div></div></div></div></section>
+<div class="row"><button class="ghost" id="singleBtn">Single</button><button id="pairBtn">Pair</button><button id="downloadStl">Download STL</button></div><p id="printCheck"></p></div></div></div></div></section>
 
 <section class="card"><h2>4. Order details</h2>
 <form id="order">
@@ -67,7 +67,7 @@ function add(e){const r=c.getBoundingClientRect(),p=[(e.clientX-r.left)/r.width,
 bindDraw('profile',()=>profile,v=>profile=v,true);bindDraw('path',()=>path,v=>path=v,false);
 document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>preset(b.dataset.preset));
 $('profileClear').onclick=()=>{profile=[];drawCanvas('profile',[],true)};$('pathClear').onclick=()=>{path=[];drawCanvas('path',[],false)};
-$('ring').onclick=ring;$('straight').onclick=straight;$('size').oninput=rebuild;$('length').oninput=rebuild;
+$('ring').onclick=ring;$('straight').onclick=straight;$('gauge').onchange=rebuild;$('length').oninput=rebuild;
 // layers: stops {at:0..1 from bottom, colour}
 let stops=[{at:0,colour:'#f2c9bb'},{at:.55,colour:'#f5f5f5'}],selected=0;
 function colourAt(t){let s=[...stops].sort((a,b)=>a.at-b.at),c=s[0].colour;for(const x of s)if(t>=x.at)c=x.colour;return c}
@@ -88,13 +88,25 @@ const scene=new THREE.Scene();scene.background=new THREE.Color(0xfffaf4);
 const camera=new THREE.PerspectiveCamera(45,1,.1,1000);camera.position.set(45,40,60);
 const controls=new OrbitControls(camera,renderer.domElement);controls.autoRotate=true;
 scene.add(new THREE.HemisphereLight(0xffffff,0x223322,1.8));const key=new THREE.DirectionalLight(0xffffff,2);key.position.set(30,50,30);scene.add(key);
-let mesh=null,geometry=null;
+let mesh=null,geometry=null,pairMode=true;
+function gaugeVis(size){const v=$('gaugeVis');if(v){const d=Math.max(10,size*1.6);v.style.width=d+'px';v.style.height=d+'px'}}
+function segInt(a,b,c,d){const r=[b[0]-a[0],b[1]-a[1]],s=[d[0]-c[0],d[1]-c[1]],den=r[0]*s[1]-r[1]*s[0];if(!den)return false;const t=((c[0]-a[0])*s[1]-(c[1]-a[1])*s[0])/den,u=((c[0]-a[0])*r[1]-(c[1]-a[1])*r[0])/den;return t>0&&t<1&&u>0&&u<1}
+function printability(size,len,prof){const el=$('printCheck');if(!el)return;const warns=[];
+ if(size<5)warns.push('very small profile — walls may be fragile');
+ let cross=false;for(let i=0;i<profile.length&&!cross;i++)for(let j=i+2;j<profile.length;j++){if(i===0&&j===profile.length-1)continue;if(segInt(profile[i],profile[(i+1)%profile.length],profile[j],profile[(j+1)%profile.length]))cross=true}
+ if(cross)warns.push('profile lines cross over — redraw without self-intersection');
+ if(len<size*1.2)warns.push('path is short for this gauge — shape may self-overlap');
+ el.textContent=warns.length?'⚠ Printability: '+warns.join('; ')+'.':'✓ Printability looks OK.';
+ el.style.color=warns.length?'#b3543f':'#5b8a72';}
+document.addEventListener('click',e=>{if(e.target.id==='pairBtn'){pairMode=true;e.target.className='';$('singleBtn').className='ghost';rebuild()}if(e.target.id==='singleBtn'){pairMode=false;e.target.className='';$('pairBtn').className='ghost';rebuild()}});
 function resize(){renderer.setSize(mount.clientWidth,mount.clientHeight);camera.aspect=mount.clientWidth/mount.clientHeight;camera.updateProjectionMatrix()}addEventListener('resize',resize);
 renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera)});
-function rebuild(){if(profile.length<3||path.length<2)return;const size=+$('size').value,len=+$('length').value;
- const prof=profile.map(p=>[(p[0]-.5)*size,(p[1]-.5)*size]);
- const pts=path.map(p=>new THREE.Vector3((p[0]-.5)*len,0,(p[1]-.5)*len));
- const closed=Math.hypot(path[0][0]-path[path.length-1][0],path[0][1]-path[path.length-1][1])<.08;
+function rebuild(){if(profile.length<3||path.length<2)return;const size=+$('gauge').value,len=+$('length').value;
+ let sm=profile;for(let it=0;it<2;it++){const o=[];for(let i=0;i<sm.length;i++){const a=sm[i],b=sm[(i+1)%sm.length];o.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}sm=o}
+ const prof=sm.map(p=>[(p[0]-.5)*size,(p[1]-.5)*size]);
+ let sp=path;for(let it=0;it<2&&sp.length>2;it++){const o=[sp[0]];for(let i=0;i<sp.length-1;i++){const a=sp[i],b=sp[i+1];o.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}o.push(sp[sp.length-1]);sp=o}
+ const pts=sp.map(p=>new THREE.Vector3((p[0]-.5)*len,0,(p[1]-.5)*len));
+ const closed=Math.hypot(sp[0][0]-sp[sp.length-1][0],sp[0][1]-sp[sp.length-1][1])<.08;
  const pos=[],col=[],idx=[];let minY=1e9,maxY=-1e9;const rings=[];
  pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length],pr=pts[(i-1+pts.length)%pts.length];const tan=q.clone().sub(pr).normalize();const up=new THREE.Vector3(0,1,0);let side=new THREE.Vector3().crossVectors(up,tan).normalize();if(side.lengthSq()<.1)side=new THREE.Vector3(1,0,0);
   const ringPts=prof.map(([x,y])=>p.clone().addScaledVector(side,x).addScaledVector(up,y));rings.push(ringPts);ringPts.forEach(v=>{minY=Math.min(minY,v.y);maxY=Math.max(maxY,v.y)})});
@@ -102,12 +114,14 @@ function rebuild(){if(profile.length<3||path.length<2)return;const size=+$('size
  const n=prof.length,m=rings.length,lim=closed?m:m-1;
  for(let i=0;i<lim;i++){const j=(i+1)%m;for(let k=0;k<n;k++){const k2=(k+1)%n;idx.push(i*n+k,j*n+k,i*n+k2,j*n+k,j*n+k2,i*n+k2)}}
  geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geometry.setAttribute('color',new THREE.Float32BufferAttribute(col,3));geometry.setIndex(idx);geometry.computeVertexNormals();
- if(mesh)scene.remove(mesh);mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.4,side:THREE.DoubleSide}));scene.add(mesh);resize();}
+ if(mesh)scene.remove(mesh);mesh=new THREE.Group();const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.4,side:THREE.DoubleSide});
+ const one=new THREE.Mesh(geometry,mat);if(pairMode){one.position.x=-len*.62;const two=new THREE.Mesh(geometry,mat);two.position.x=len*.62;two.scale.x=-1;mesh.add(one,two)}else mesh.add(one);
+ scene.add(mesh);resize();printability(size,len,prof);gaugeVis(size);}
 $('downloadStl').onclick=()=>{if(!geometry)return;const p=geometry.attributes.position.array,ix=geometry.index.array;const buf=new ArrayBuffer(84+ix.length/3*50),dv=new DataView(buf);dv.setUint32(80,ix.length/3,true);let o=84;
  for(let i=0;i<ix.length;i+=3){o+=12;for(let j=0;j<3;j++){const k=ix[i+j]*3;dv.setFloat32(o,p[k],true);dv.setFloat32(o+4,p[k+1],true);dv.setFloat32(o+8,p[k+2],true);o+=12}o+=2}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'model/stl'}));a.download='ear-stretcher.stl';a.click();};
 $('photos').onchange=e=>{$('thumbs').innerHTML=[...e.target.files].map(f=>`<img class="thumb" src="${URL.createObjectURL(f)}">`).join('')};
-$('order').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const body=`Name: ${f.get('name')}\nEmail: ${f.get('email')}\nQuantity: ${f.get('qty')}\nProfile size: ${$('size').value}mm\nPath length/diameter: ${$('length').value}mm\nColour layers: ${stops.map(s=>Math.round(s.at*100)+'% '+s.colour).join(', ')}\nInstructions: ${f.get('instructions')}\nPhotos: ${[...$('photos').files].map(x=>x.name).join(', ')}`;
+$('order').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const body=`Name: ${f.get('name')}\nEmail: ${f.get('email')}\nQuantity: ${f.get('qty')}\nGauge: ${$('gauge').selectedOptions[0].text}\nPath length/diameter: ${$('length').value}mm\nColour layers: ${stops.map(s=>Math.round(s.at*100)+'% '+s.colour).join(', ')}\nInstructions: ${f.get('instructions')}\nPhotos: ${[...$('photos').files].map(x=>x.name).join(', ')}`;
  location.href='mailto:?subject='+encodeURIComponent('Ear stretcher order')+'&body='+encodeURIComponent(body);};
 preset('circle');ring();renderLayers();rebuild();resize();
 </script></body></html>
