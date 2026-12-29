@@ -19,7 +19,7 @@ label{display:block;margin:12px 0 6px;font-weight:600}
 .stop{position:absolute;left:-6px;right:-6px;height:4px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px #000}
 .thumb{width:74px;height:74px;object-fit:cover;border-radius:10px}
 small{opacity:.75}
-body{background-color:#f4faf5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23b9dcc0' stroke-width='2' opacity='.55'%3E%3Ccircle cx='22' cy='24' r='10'/%3E%3Ccircle cx='22' cy='24' r='4'/%3E%3Cpath d='M70 14l4 8 9 1-6 6 2 9-9-5-8 5 2-9-6-6 9-1z'/%3E%3Cpath d='M18 78c8-10 18 2 26-8'/%3E%3Cpath d='M78 72h24M78 84h16'/%3E%3Ccircle cx='96' cy='104' r='7'/%3E%3Cpath d='M34 104l6-10 6 10z'/%3E%3C/g%3E%3C/svg%3E")}
+body{background-color:#ece5dd;background-image:url(background.webp);background-size:420px auto;background-repeat:repeat;background-attachment:fixed}
 header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;box-shadow:0 2px 10px rgba(90,140,100,.18)}
 .logo{flex:none}.nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 .nav a{padding:7px 12px;border-radius:999px;text-decoration:none;color:#3c5a43;background:#fff;border:1px solid #cfe6d2;font-size:14px}
@@ -28,6 +28,17 @@ header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px
 input[type=range]{-webkit-appearance:none;appearance:none;height:8px;border-radius:99px;background:linear-gradient(90deg,#a8d8b0,#4e9a5f);outline:none;padding:0;border:0}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid #4e9a5f;box-shadow:0 1px 5px rgba(0,0,0,.2);cursor:pointer}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #4e9a5f;cursor:pointer}
+
+.card{border-radius:18px 18px 18px 4px;box-shadow:0 1px 2px rgba(0,0,0,.18);border:0;position:relative}
+main>section:nth-child(even){background:#e7ffdb;border-radius:18px 18px 4px 18px;margin-left:24px}
+main>section:nth-child(odd){margin-right:24px}
+.card h2{color:#075e54}
+header{background:#075e54;color:#fff}
+header .sub{color:#c8e6c9}
+.nav a{background:rgba(255,255,255,.15);color:#fff;border-color:transparent}
+.nav a.active{background:#25d366;color:#063b2a}
+button,.btn{background:#25d366;color:#063b2a}
+button.ghost{background:#fff;color:#075e54;border-color:#b9dcc0}
 </style></head><body>
 <header><svg class="logo" width="46" height="46" viewBox="0 0 48 48" aria-label="Ear Stretcher Designer logo"><circle cx="24" cy="24" r="21" fill="#fff" stroke="#4e9a5f" stroke-width="3"/><circle cx="24" cy="24" r="12" fill="none" stroke="#a8d8b0" stroke-width="5"/><circle cx="24" cy="24" r="4.5" fill="#4e9a5f"/><path d="M10 38c5-3 9-3 14 0s9 3 14 0" fill="none" stroke="#4e9a5f" stroke-width="2.5" stroke-linecap="round"/></svg>
 <div><h1>Ear Stretcher Designer</h1><p class="sub">Custom 3D printed</p></div>
