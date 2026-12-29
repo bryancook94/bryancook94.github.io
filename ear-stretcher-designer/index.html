@@ -75,7 +75,7 @@ input[type=range]{accent-color:#6aa8e0}
 <div style="flex:1"><label>Selected layer colour <input id="layerColour" type="color" value="#a9c8ec" style="height:48px;padding:4px"></label>
 <div class="row"><button id="addStop">Add colour change</button><button class="ghost" id="removeStop">Remove selected</button></div>
 <p id="layerInfo"></p>
-<div class="row"><button class="ghost" id="singleBtn">Single</button><button id="pairBtn">Pair</button><button id="downloadStl">Download STL</button></div><p id="printCheck"></p></div></div></div></div></section>
+<div class="row"><button id="downloadStl">Download STL</button></div><div class="row"><label><input type="checkbox" id="pairToggle"> Pair (mirrored)</label><label>Quantity <input type="number" id="qty" min="1" max="99" value="1" style="width:64px"></label></div><p id="printCheck"></p></div></div></div></div></section>
 
 <section class="card"><h2 id="s-order">Order details</h2>
 <form id="order">
@@ -93,13 +93,13 @@ input[type=range]{accent-color:#6aa8e0}
 <script type="module">
 import * as THREE from 'three';import{OrbitControls}from'three/addons/controls/OrbitControls.js';
 const $=id=>document.getElementById(id);
-function drawCanvas(id,pts,close){const c=$(id),x=c.getContext('2d');const r=c.getBoundingClientRect();c.width=r.width*2;c.height=520;x.scale(2,2);x.strokeStyle='#4a7fb5';x.lineWidth=3;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0]*r.width,p[1]*260):x.moveTo(p[0]*r.width,p[1]*260));if(close&&pts.length>2)x.closePath();x.stroke();x.fillStyle='#4a7fb5';pts.forEach(p=>{x.beginPath();x.arc(p[0]*r.width,p[1]*260,4,0,7);x.fill()});}
+function drawCanvas(id,pts,close){const c=$(id),x=c.getContext('2d');const r=c.getBoundingClientRect();c.width=r.width*2;c.height=520;x.scale(2,2);x.strokeStyle='rgba(74,127,181,.25)';x.lineWidth=1;for(let i=0;i<=30;i++){x.beginPath();x.moveTo(i/30*r.width,0);x.lineTo(i/30*r.width,260);x.stroke();x.beginPath();x.moveTo(0,i/30*260);x.lineTo(r.width,i/30*260);x.stroke()}x.strokeStyle='#4a7fb5';x.lineWidth=3;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0]*r.width,p[1]*260):x.moveTo(p[0]*r.width,p[1]*260));if(close&&pts.length>2)x.closePath();x.stroke();x.fillStyle='#4a7fb5';pts.forEach(p=>{x.beginPath();x.arc(p[0]*r.width,p[1]*260,4,0,7);x.fill()});}
 let profile=[],path=[];
 function preset(n){profile=[];for(let i=0;i<28;i++){const a=i/28*Math.PI*2;let r=.32;if(n==='teardrop')r=.26+.14*Math.max(0,Math.sin(a));if(n==='star')r=i%2?.18:.36;profile.push([.5+Math.cos(a)*r,.5+Math.sin(a)*r])}drawCanvas('profile',profile,true);rebuild();}
 function ring(){path=[];for(let i=0;i<40;i++){const a=i/40*Math.PI*2;path.push([.5+Math.cos(a)*.34,.5+Math.sin(a)*.34])}drawCanvas('path',path,true);rebuild();}
 function straight(){path=[[.15,.5],[.85,.5]];drawCanvas('path',path,false);rebuild();}
 function bindDraw(id,get,set,close){const c=$(id);let down=false;c.addEventListener('pointerdown',e=>{down=true;set([]);add(e)});c.addEventListener('pointermove',e=>down&&add(e));addEventListener('pointerup',()=>{down=false;rebuild()});
-function add(e){const r=c.getBoundingClientRect(),p=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height],a=get();if(!a.length||Math.hypot(p[0]-a[a.length-1][0],p[1]-a[a.length-1][1])>.015){a.push(p);drawCanvas(id,a,close)}}}
+function add(e){const r=c.getBoundingClientRect(),p=[Math.round((e.clientX-r.left)/r.width*30)/30,Math.round((e.clientY-r.top)/r.height*30)/30],a=get();if(!a.length||Math.hypot(p[0]-a[a.length-1][0],p[1]-a[a.length-1][1])>.015){a.push(p);drawCanvas(id,a,close)}}}
 bindDraw('profile',()=>profile,v=>profile=v,true);bindDraw('path',()=>path,v=>path=v,false);
 document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>preset(b.dataset.preset));
 $('profileClear').onclick=()=>{profile=[];drawCanvas('profile',[],true)};$('pathClear').onclick=()=>{path=[];drawCanvas('path',[],false)};
@@ -124,7 +124,7 @@ const scene=new THREE.Scene();scene.background=new THREE.Color(0xeef7ef);
 const camera=new THREE.PerspectiveCamera(45,1,.1,1000);camera.position.set(45,40,60);
 const controls=new OrbitControls(camera,renderer.domElement);controls.autoRotate=true;
 scene.add(new THREE.HemisphereLight(0xffffff,0x223322,1.8));const key=new THREE.DirectionalLight(0xffffff,2);key.position.set(30,50,30);scene.add(key);
-let mesh=null,geometry=null,pairMode=true;
+let mesh=null,geometry=null,pairMode=false;
 function gaugeVis(size){const v=$('gaugeVis');if(v){const d=Math.max(10,size*1.6);v.style.width=d+'px';v.style.height=d+'px'}}
 function segInt(a,b,c,d){const r=[b[0]-a[0],b[1]-a[1]],s=[d[0]-c[0],d[1]-c[1]],den=r[0]*s[1]-r[1]*s[0];if(!den)return false;const t=((c[0]-a[0])*s[1]-(c[1]-a[1])*s[0])/den,u=((c[0]-a[0])*r[1]-(c[1]-a[1])*r[0])/den;return t>0&&t<1&&u>0&&u<1}
 function printability(size,len,prof){const el=$('printCheck');if(!el)return;const warns=[];
@@ -134,7 +134,7 @@ function printability(size,len,prof){const el=$('printCheck');if(!el)return;cons
  if(len<size*1.2)warns.push('path is short for this gauge — shape may self-overlap');
  el.textContent=warns.length?'⚠ Printability: '+warns.join('; ')+'.':'✓ Printability looks OK.';
  el.style.color=warns.length?'#b3543f':'#5b8a72';}
-document.addEventListener('click',e=>{if(e.target.id==='pairBtn'){pairMode=true;e.target.className='';$('singleBtn').className='ghost';rebuild()}if(e.target.id==='singleBtn'){pairMode=false;e.target.className='';$('pairBtn').className='ghost';rebuild()}});
+document.addEventListener('click',e=>{if(e.target.id==='pairBtn'){pairMode=false;e.target.className='';$('singleBtn').className='ghost';rebuild()}if(e.target.id==='singleBtn'){pairMode=false;e.target.className='';$('pairBtn').className='ghost';rebuild()}});
 function resize(){renderer.setSize(mount.clientWidth,mount.clientHeight);camera.aspect=mount.clientWidth/mount.clientHeight;camera.updateProjectionMatrix()}addEventListener('resize',resize);
 renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera)});
 function doRebuild(){if(profile.length<3||path.length<2)return;const size=+$('gauge').value,len=+$('length').value;
