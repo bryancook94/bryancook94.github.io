@@ -622,7 +622,7 @@
       <div id="thumbs"></div>
       <div class="attach-box">
         <strong>Design files</strong>
-        <p>Attach the STL and a preview image of your current design. They go with your order when you send it below.</p>
+        <p>Attach the STL, a preview image and a print specs file for your current design. They go with your order when you send it below.</p>
         <button type="button" class="ghost attachDesignBtn">Attach design to order</button>
         <div class="attached-list" id="attachedFiles"></div>
         <p class="file-status" id="attachStatus" role="status" aria-live="polite"></p>
@@ -776,6 +776,9 @@
   // edits (profile size, path length, layer colours) don't leak into it.
   var renderPending = false;
   var renderedLength = 36, renderedProfileMm = 12, renderedStops = null;
+  // Finished bounding box of the last render, in slicer axes
+  // (X across, Y depth, Z height — see the STL export rotation).
+  var finishedSize = null;
   function updateRenderButton(){
     var b = $("rerenderBtn"), st = $("renderStatus");
     if (!b) return;
@@ -1643,10 +1646,14 @@
   function setQty(q){
     $("f-qty").value = Math.max(1, Math.min(99, Math.round(q) || 1));
     updateSummary();
+    if (typeof designStaleCheck === "function") designStaleCheck();
   }
   $("qtyMinus").addEventListener("click", function(){ setQty(getQty() - 1); });
   $("qtyPlus").addEventListener("click", function(){ setQty(getQty() + 1); });
-  $("f-qty").addEventListener("input", updateSummary);
+  $("f-qty").addEventListener("input", function(){
+    updateSummary();
+    if (typeof designStaleCheck === "function") designStaleCheck();
+  });
   $("f-qty").addEventListener("change", function(){ setQty(getQty()); });
   function paintLength(){
     var el = $("length");
@@ -1738,11 +1745,17 @@
       : style === "smooth" ? (pct >= 100 ? " (smoothest path)" : " (smoothness " + pct + "%)")
       : style === "grid" ? " (30\u00d730 grid)" : "";
   }
+  function fmtMm(v){ return (Math.round(v*10)/10).toFixed(1); }
   function updateSummary(){
     var req = requestedList();
     $("summary").innerHTML =
       '<span class="chip">' + profileName + " profile" + styleSuffix(profileStyle, profileSmooth) + " \u00b7 " + profileMm() + ' mm</span>' +
       '<span class="chip">' + pathName + " path" + styleSuffix(pathStyle, pathSmooth) + " \u00b7 " + $("length").value + ' mm</span>' +
+      (finishedSize
+        ? '<span class="chip">Finished' + (renderPending ? " (last render)" : "") + " " +
+          fmtMm(finishedSize.x) + " \u00d7 " + fmtMm(finishedSize.y) + " \u00d7 " +
+          fmtMm(finishedSize.z) + ' mm</span>'
+        : "") +
       '<span class="chip">Quantity \u00d7 ' + getQty() + "</span>" +
       '<span class="chip">' + stops.length + (stops.length === 1 ? " colour" : " colours") + " by layer</span>" +
       (req.length ? '<span class="chip">Requested colour: ' +
@@ -1841,7 +1854,7 @@
       cullSign = 0;
 
   function rebuild(){
-    rings = []; faces = []; facesMeta = [];
+    rings = []; faces = []; facesMeta = []; finishedSize = null;
     previewVerts = null; previewFill = []; previewOrder = []; cullSign = 0;
     renderedLength = +$("length").value;
     renderedProfileMm = profileMm();
@@ -1906,6 +1919,18 @@
         nx: nx/nl, ny: ny/nl, nz: nz/nl
       };
     });
+    // Finished size in slicer axes: designer X stays X, designer Z
+    // (path plane) becomes Y, designer Y (profile height) becomes Z.
+    var bMinX = 1e9, bMaxX = -1e9, bMinZ = 1e9, bMaxZ = -1e9;
+    rings.forEach(function(ring){
+      ring.forEach(function(v){
+        if (v[0] < bMinX) bMinX = v[0];
+        if (v[0] > bMaxX) bMaxX = v[0];
+        if (v[2] < bMinZ) bMinZ = v[2];
+        if (v[2] > bMaxZ) bMaxZ = v[2];
+      });
+    });
+    finishedSize = {x:bMaxX-bMinX, y:bMaxZ-bMinZ, z:maxY-minY};
     buildPreviewCache();
     updateSummary();
     updatePrintCheck();
@@ -1918,14 +1943,9 @@
     var o1 = orient(a,b,c), o2 = orient(a,b,d), o3 = orient(c,d,a), o4 = orient(c,d,b);
     return ((o1 > 0) !== (o2 > 0)) && ((o3 > 0) !== (o4 > 0));
   }
-  function updatePrintCheck(){
-    var box = $("printCheck");
-    if (!box) return;
-    if (profile.length < 3 || path.length < 2){
-      box.className = "print-check warn";
-      box.innerHTML = "<b>Printability check</b>Draw a profile and a path and we'll check the design can print.";
-      return;
-    }
+  // Shared by the on-page check and the specs file, so the two
+  // always agree. Empty array = passed.
+  function printabilityWarnings(){
     var warns = [], i, j;
     var pMinX = 9, pMaxX = -9, pMinY = 9, pMaxY = -9;
     profile.forEach(function(p){
@@ -1959,6 +1979,17 @@
       warns.push("Path is short (about " + Math.round(pathLenMm) + " mm) for this profile" +
         " — the shape may overlap itself. Lengthen the path or draw a slimmer profile.");
     }
+    return warns;
+  }
+  function updatePrintCheck(){
+    var box = $("printCheck");
+    if (!box) return;
+    if (profile.length < 3 || path.length < 2){
+      box.className = "print-check warn";
+      box.innerHTML = "<b>Printability check</b>Draw a profile and a path and we'll check the design can print.";
+      return;
+    }
+    var warns = printabilityWarnings();
     if (warns.length){
       box.className = "print-check warn";
       box.innerHTML = "<b>Printability check — worth a look</b><ul>" +
@@ -2259,8 +2290,9 @@
      (2) always shows a real tappable download link as fallback,
      and (3) offers the Web Share sheet (Save to Files / send)
      where the device supports sharing files. */
-  var STL_NAME = "ear-stretcher.stl", PNG_NAME = "ear-stretcher-preview.png";
-  var attachedDesign = null; // {stl:File, png:File, pngUrl:string, stale:boolean}
+  var STL_NAME = "ear-stretcher.stl", PNG_NAME = "ear-stretcher-preview.png",
+      SPECS_NAME = "ear-stretcher-specs.txt";
+  var attachedDesign = null; // {stl:File, png:File, specs:File, pngUrl:string, stale:boolean}
   var lastStlUrl = null;
 
   function fmtSize(n){
@@ -2279,6 +2311,15 @@
     } catch (err) { return false; }
   }
   // Binary STL: 80-byte header, triangle count, 50 bytes/triangle.
+  // The designer builds Y-up (profile height on Y, path in the XZ
+  // plane); slicers are Z-up, so the rotation is baked into the
+  // export: (x, y, z) -> (x, -z, y - minY). That maps the profile
+  // height onto +Z with the base sitting on the bed at Z = 0, so
+  // the model lands flat and right-way up in the slicer with no
+  // rotation needed — and the layer colours stay bottom-to-top,
+  // matching the filament-change heights in the specs file. (The
+  // opposite sign would put the top of the profile on the bed and
+  // invert the colour layers.) The 3D preview is unchanged.
   function buildStlBlob(){
     if (renderPending) rebuild();
     if (!faces.length) return null;
@@ -2286,17 +2327,81 @@
     dv.setUint32(80, faces.length, true);
     var o = 84;
     faces.forEach(function(f){
-      var ax = f[1][0]-f[0][0], ay = f[1][1]-f[0][1], az = f[1][2]-f[0][2];
-      var bx = f[2][0]-f[0][0], by = f[2][1]-f[0][1], bz = f[2][2]-f[0][2];
+      var rf = f.map(function(v){ return [v[0], -v[2], v[1] - minY]; });
+      var ax = rf[1][0]-rf[0][0], ay = rf[1][1]-rf[0][1], az = rf[1][2]-rf[0][2];
+      var bx = rf[2][0]-rf[0][0], by = rf[2][1]-rf[0][1], bz = rf[2][2]-rf[0][2];
       var nx = ay*bz-az*by, ny = az*bx-ax*bz, nz = ax*by-ay*bx;
       var nl = Math.hypot(nx,ny,nz) || 1;
       dv.setFloat32(o, nx/nl, true); dv.setFloat32(o+4, ny/nl, true); dv.setFloat32(o+8, nz/nl, true); o += 12;
-      f.forEach(function(v){
+      rf.forEach(function(v){
         dv.setFloat32(o, v[0], true); dv.setFloat32(o+4, v[1], true); dv.setFloat32(o+8, v[2], true); o += 12;
       });
       o += 2;
     });
     return new Blob([buf], {type:"model/stl"});
+  }
+  // Print specs sheet (.txt) for the current design, generated from
+  // the same rendered geometry as the STL so the two always match.
+  // Call after buildStlBlob() (which re-renders if edits are pending).
+  function buildSpecsText(){
+    function sketchLabel(name){
+      return (name === "Hand-drawn" || name === "\u2014")
+        ? "Custom (hand-drawn)" : name + " (preset)";
+    }
+    function styleNote(style){
+      return style === "straight" ? ", straight lines"
+        : style === "grid" ? ", 30\u00d730 grid" : "";
+    }
+    var pMinX = 9, pMaxX = -9, pMinY = 9, pMaxY = -9;
+    profile.forEach(function(pt){
+      pMinX = Math.min(pMinX, pt[0]); pMaxX = Math.max(pMaxX, pt[0]);
+      pMinY = Math.min(pMinY, pt[1]); pMaxY = Math.max(pMaxY, pt[1]);
+    });
+    var profW = (pMaxX - pMinX) * profileMm();
+    var profH = (pMaxY - pMinY) * profileMm();
+    var height = finishedSize ? finishedSize.z : Math.max(0, maxY - minY);
+    // Effective colour ranges, bottom to top: the first colour runs
+    // from the bed even if its stop sits above 0 (as in the preview),
+    // and zero-width ranges (duplicate stops) are dropped.
+    var sorted = stops.slice().sort(function(a,b){ return a.at - b.at; });
+    var ranges = [];
+    sorted.forEach(function(stop, i){
+      var from = i === 0 ? 0 : stop.at;
+      var to = i + 1 < sorted.length ? sorted[i+1].at : 1;
+      if (to > from + 1e-9) ranges.push({from:from, to:to, stop:stop});
+    });
+    var warns = printabilityWarnings();
+    var lines = [
+      "Ear stretcher \u2014 print specs",
+      "Profile: " + sketchLabel(profileName) + ", " + fmtMm(profW) + " \u00d7 " +
+        fmtMm(profH) + " mm (slider " + profileMm() + " mm, smoothness " +
+        profileSmooth + "%" + styleNote(profileStyle) + ")",
+      "Path: " + sketchLabel(pathName) + ", " + (isClosed() ? "closed" : "open") +
+        ", " + $("length").value + " mm (length/diameter slider, smoothness " +
+        pathSmooth + "%" + styleNote(pathStyle) + ")",
+      "Finished size: " + (finishedSize
+        ? fmtMm(finishedSize.x) + " \u00d7 " + fmtMm(finishedSize.y) + " \u00d7 " +
+          fmtMm(finishedSize.z) + " mm (X \u00d7 Y \u00d7 Z)"
+        : "\u2014"),
+      "STL: " + STL_NAME + " \u2014 binary, mm, " + faces.length +
+        " triangles, Z-up (rotation baked in, sits flat on the bed; " +
+        "no rotation needed in the slicer)",
+      "Colours by height (filament changes, from the bed):"
+    ];
+    ranges.forEach(function(r, i){
+      lines.push("  " + fmtMm(r.from * height) + "\u2013" + fmtMm(r.to * height) +
+        " mm: " + colourLabel(r.stop) +
+        (r.stop.requested ? "" : " (" + r.stop.colour + ")") +
+        (i > 0 ? " \u2014 change filament at " + fmtMm(r.from * height) + " mm" : ""));
+    });
+    lines.push("Quantity: " + getQty());
+    if (warns.length){
+      lines.push("Printability: warnings");
+      warns.forEach(function(w){ lines.push("  - " + w); });
+    } else {
+      lines.push("Printability: passed");
+    }
+    return lines.join("\n") + "\n";
   }
   function downloadBlob(blob, name){
     var url = URL.createObjectURL(blob);
@@ -2338,7 +2443,7 @@
       });
       box.appendChild(shareBtn);
     }
-    setStlStatus("STL ready (" + fmtSize(blob.size) + "). If the download didn't start, tap the link below" +
+    setStlStatus("STL ready (" + fmtSize(blob.size) + ", Z-up so it sits flat in your slicer). If the download didn't start, tap the link below" +
       (canShareFiles([file]) ? " or use Share / save." : "."));
   });
 
@@ -2374,7 +2479,11 @@
     box.appendChild(item(badge, STL_NAME, fmtSize(attachedDesign.stl.size)));
     var img = document.createElement("img");
     img.src = attachedDesign.pngUrl; img.alt = "Preview image of your design";
-    var pngRow = item(img, PNG_NAME, fmtSize(attachedDesign.png.size));
+    box.appendChild(item(img, PNG_NAME, fmtSize(attachedDesign.png.size)));
+    var specsBadge = document.createElement("span");
+    specsBadge.className = "attached-badge"; specsBadge.textContent = "TXT";
+    specsBadge.setAttribute("aria-hidden", "true");
+    var specsRow = item(specsBadge, SPECS_NAME, fmtSize(attachedDesign.specs.size));
     var remove = document.createElement("button");
     remove.type = "button"; remove.className = "attached-remove";
     remove.textContent = "Remove";
@@ -2385,8 +2494,8 @@
       attachedDesign = null; renderAttached();
       setAttachStatus("Design files removed. Tap Attach design to order to add them again.");
     });
-    pngRow.appendChild(remove);
-    box.appendChild(pngRow);
+    specsRow.appendChild(remove);
+    box.appendChild(specsRow);
     if (attachedDesign.stale){
       var warn = document.createElement("p");
       warn.className = "attached-stale";
@@ -2401,6 +2510,10 @@
   }
   function attachDesign(scrollToOrder){
     var blob = buildStlBlob();
+    // Specs are captured now, with the STL, so they describe the
+    // same render even if the design is edited during the snapshot.
+    var specsBlob = blob
+      ? new Blob([buildSpecsText()], {type:"text/plain;charset=utf-8"}) : null;
     if (!blob){
       setAttachStatus("Nothing to attach yet — draw a profile and a path first.");
       setStlStatus("Nothing to attach yet — draw a profile and a path first.");
@@ -2416,12 +2529,13 @@
       attachedDesign = {
         stl: makeFile(blob, STL_NAME, "model/stl"),
         png: makeFile(pngBlob, PNG_NAME, "image/png"),
+        specs: makeFile(specsBlob, SPECS_NAME, "text/plain"),
         pngUrl: URL.createObjectURL(pngBlob),
         stale: false
       };
       renderAttached();
-      setAttachStatus("Design attached — STL and preview image will go with your order when you send it below.");
-      setStlStatus("Design attached to the order form (STL + preview image).");
+      setAttachStatus("Design attached — STL, preview image and specs file will go with your order when you send it below.");
+      setStlStatus("Design attached to the order form (STL + preview image + specs).");
       if (scrollToOrder){
         var sec = $("sec-order");
         if (sec && sec.scrollIntoView)
@@ -2476,7 +2590,7 @@
       "Supporting photos: " +
         (photoFiles.length ? photoFiles.map(function(x){return x.name;}).join(", ") : "none") + "\n" +
       (attachedDesign
-        ? "Attached design files: " + STL_NAME + ", " + PNG_NAME +
+        ? "Attached design files: " + STL_NAME + ", " + PNG_NAME + ", " + SPECS_NAME +
           (attachedDesign.stale
             ? " (note: design was edited after attaching — files show the earlier version)"
             : "")
@@ -2491,15 +2605,16 @@
       document.body.appendChild(a); a.click(); a.remove();
     }
     var files = [];
-    if (attachedDesign) files.push(attachedDesign.stl, attachedDesign.png);
+    if (attachedDesign) files.push(attachedDesign.stl, attachedDesign.png, attachedDesign.specs);
     photoFiles.forEach(function(x){ files.push(x); });
     function downloadAttachedThenMail(){
-      // No file-sharing here: save both design files, then open
+      // No file-sharing here: save the design files, then open
       // email with a note (in the body above) to attach them.
-      setAttachStatus("Downloading the STL and preview image, then opening your email — please attach both files before sending.");
+      setAttachStatus("Downloading the STL, preview image and specs file, then opening your email — please attach all three files before sending.");
       downloadBlob(attachedDesign.stl, STL_NAME);
       setTimeout(function(){ downloadBlob(attachedDesign.png, PNG_NAME); }, 400);
-      setTimeout(openMailto, 1000);
+      setTimeout(function(){ downloadBlob(attachedDesign.specs, SPECS_NAME); }, 800);
+      setTimeout(openMailto, 1400);
     }
     if (files.length && canShareFiles(files)){
       // Share synchronously from the tap so the browser keeps
