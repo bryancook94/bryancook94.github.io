@@ -256,10 +256,10 @@
       <div class="code-head">
         <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="file">myLife.js</span>
-        <button class="run-btn" id="runBtn" type="button">▶ Run</button>
+        <button class="run-btn" id="shuffleBtn" type="button" style="margin-left:auto">🎲 Randomise</button><button class="run-btn" id="runBtn" type="button">▶ Run</button>
       </div>
       <div class="code-body"><pre id="codePre" aria-label="JavaScript object describing Bryan Cook"></pre></div>
-      <div class="console" id="consoleOut" role="status" aria-live="polite"><span class="prompt">&gt;</span> <span id="consoleText">waiting to run…</span> <span class="caret" aria-hidden="true"></span></div>
+      <div class="console" id="consoleOut" role="status" aria-live="polite"><span class="prompt">&gt;</span> <span id="consoleText" style="white-space:pre-line">waiting to run…</span> <span class="caret" aria-hidden="true"></span></div><p id="moodLine" style="margin:10px 4px 0;opacity:.85"></p><p style="margin:6px 4px 0;opacity:.6;font-size:.85em">Tip: click a hobby or interest in the code to edit it, then press Run.</p>
     </div>
   </section>
 
@@ -599,7 +599,26 @@ resetSections();setMode('draw');
   document.getElementById("year").textContent = new Date().getFullYear();
 
   /* ---- myLife code panel ---- */
-  var lines = [
+  var life = {
+    fullname:"bryancook", job:"configurator",
+    technologies:["React","Redux","JavaScript","CSS","MySQL","PHP","Python","AWS","Node.js","Puppeteer","git"],
+    hobbies:["scootering","tennis","cycling"],
+    interests:["Marvel","DC","chicken","cats","beagles","metal"],
+    FavouriteBands:["Parkway Drive","Blink-182","Venues","Wednesday 13"]
+  };
+  function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+  function arrHtml(key,items,perLine){
+    var out=[];
+    for(var i=0;i<items.length;i+=perLine){
+      out.push("    "+items.slice(i,i+perLine).map(function(v){
+        var ed=(key==="hobbies"||key==="interests")?' class="s editable" data-key="'+key+'" data-val="'+esc(v)+'" title="Click to edit" style="cursor:pointer;text-decoration:underline dotted"':' class="s"';
+        return '<span'+ed+'>"'+esc(v)+'"</span>';
+      }).join(", ")+(i+perLine<items.length?",":""));
+    }
+    return out;
+  }
+  function buildLines(){
+    var L=[
     '<span class="k">const</span> myLife = {',
     '  <span class="p">"fullname"</span>: <span class="s">"bryancook"</span>,',
     '  <span class="p">"job"</span>: <span class="s">"configurator"</span>,',
@@ -607,54 +626,58 @@ resetSections();setMode('draw');
     '  <span class="p">"age"</span>: <span class="k">function</span>() {',
     '    <span class="k">return</span> <span class="k">this</span>.date.<span class="f">getFullYear</span>() - 1994',
     '  },',
+    '  <span class="p">"isTinkering"</span>: <span class="k">true</span>,',
+    '  <span class="p">"sleep"</span>: <span class="k">function</span>() { <span class="k">return</span> <span class="s">"404 not found"</span> },',
+    '  <span class="p">"debug"</span>: <span class="k">function</span>() { <span class="k">return</span> <span class="s">"works on my machine"</span> },',
     '  <span class="p">"technologies"</span>: [<span class="s">"React"</span>, <span class="s">"Redux"</span>, <span class="s">"JavaScript"</span>,',
     '    <span class="s">"CSS"</span>, <span class="s">"MySQL"</span>, <span class="s">"PHP"</span>, <span class="s">"Python"</span>,',
     '    <span class="s">"AWS"</span>, <span class="s">"Node.js"</span>, <span class="s">"Puppeteer"</span>, <span class="s">"git"</span>],',
-    '  <span class="p">"hobbies"</span>: [<span class="s">"scootering"</span>, <span class="s">"tennis"</span>, <span class="s">"cycling"</span>],',
-    '  <span class="p">"interests"</span>: [<span class="s">"Marvel"</span>, <span class="s">"DC"</span>, <span class="s">"chicken"</span>,',
-    '    <span class="s">"cats"</span>, <span class="s">"beagles"</span>, <span class="s">"metal"</span>],',
-    '  <span class="p">"FavouriteBands"</span>: [<span class="s">"Parkway Drive"</span>,',
-    '    <span class="s">"Blink-182"</span>, <span class="s">"Venues"</span>, <span class="s">"Wednesday 13"</span>]',
-    '};'
-  ];
-  var pre = document.getElementById("codePre");
-  var consoleText = document.getElementById("consoleText");
-  var timer = null;
-
-  function intro(){
-    var age = new Date().getFullYear() - 1994;
-    return "I'm a dev hobbyist interested in CAD.";
+    '  <span class="p">"hobbies"</span>: ['
+    ];
+    L=L.concat(arrHtml("hobbies",life.hobbies,3));
+    L.push('  ],','  <span class="p">"interests"</span>: [');
+    L=L.concat(arrHtml("interests",life.interests,3));
+    L.push('  ],','  <span class="p">"FavouriteBands"</span>: [<span class="s">"Parkway Drive"</span>,',
+    '    <span class="s">"Blink-182"</span>, <span class="s">"Venues"</span>, <span class="s">"Wednesday 13"</span>]','};');
+    return L;
+  }
+  var lines=buildLines();
+  var pre=document.getElementById("codePre");
+  var consoleText=document.getElementById("consoleText");
+  var timer=null;
+  function runOutput(){
+    var age=new Date().getFullYear()-1994;
+    return "> myLife.age() → "+age+"\n> myLife.sleep() → \"404 not found\"\n> myLife.debug() → \"works on my machine\"\n> coffee: required ☕  bugs: it's a feature\n> hobbies: "+life.hobbies.join(", ")+"\n> interests: "+life.interests.join(", ");
   }
   function typeLines(done){
-    if (timer) { clearInterval(timer); timer = null; }
-    if (reduced) { pre.innerHTML = lines.join("\n"); if (done) done(); return; }
-    var i = 0;
-    pre.innerHTML = "";
-    timer = setInterval(function(){
-      pre.innerHTML = lines.slice(0, i + 1).join("\n");
-      i++;
-      if (i >= lines.length) { clearInterval(timer); timer = null; if (done) done(); }
-    }, 130);
+    lines=buildLines();
+    if(timer){clearInterval(timer);timer=null;}
+    if(reduced){pre.innerHTML=lines.join("\n");if(done)done();return;}
+    var i=0;pre.innerHTML="";
+    timer=setInterval(function(){pre.innerHTML=lines.slice(0,i+1).join("\n");i++;if(i>=lines.length){clearInterval(timer);timer=null;if(done)done();}},90);
   }
-  var started = false;
-  function startOnce(){
-    if (started) return; started = true;
-    typeLines(function(){ consoleText.textContent = intro(); });
-  }
-  if ("IntersectionObserver" in window && !reduced) {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting) { startOnce(); io.disconnect(); } });
-    }, { threshold: 0.25 });
-    io.observe(pre);
-    /* Start shortly after load, like the original, even before scrolling to it */
-    setTimeout(startOnce, 1200);
-  } else {
-    startOnce();
-  }
-  document.getElementById("runBtn").addEventListener("click", function(){
-    consoleText.textContent = "running myLife.js…";
-    started = true;
-    typeLines(function(){ consoleText.textContent = intro(); });
+  var started=false;
+  function startOnce(){if(started)return;started=true;typeLines(function(){consoleText.textContent=runOutput();});}
+  if("IntersectionObserver" in window && !reduced){
+    var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){startOnce();io.disconnect();}});},{threshold:0.25});
+    io.observe(pre); setTimeout(startOnce,1200);
+  } else startOnce();
+  document.getElementById("runBtn").addEventListener("click",function(){
+    consoleText.textContent="running myLife.js…";started=true;
+    typeLines(function(){consoleText.textContent=runOutput();});
+  });
+  pre.addEventListener("click",function(e){
+    var t=e.target.closest?e.target.closest(".editable"):null; if(!t)return;
+    var key=t.getAttribute("data-key"), val=t.getAttribute("data-val");
+    var next=prompt("Edit "+key.slice(0,-1)+":",val);
+    if(next===null)return; next=next.trim(); if(!next)return;
+    var idx=life[key].indexOf(val); if(idx>-1)life[key][idx]=next;
+    pre.innerHTML=buildLines().join("\n");
+    consoleText.textContent='> myLife.'+key+' updated → press Run';
+  });
+  document.getElementById("shuffleBtn").addEventListener("click",function(){
+    function pick(a){return a[Math.floor(Math.random()*a.length)];}
+    document.getElementById("moodLine").textContent="🎲 Today's mood: "+pick(life.hobbies)+" + "+pick(life.interests)+" + "+pick(life.FavouriteBands)+" on loud";
   });
 
   /* ---- project / game filter ---- */
