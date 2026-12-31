@@ -267,7 +267,7 @@
     <h2 id="viewer-heading"><span style="display:inline-flex;vertical-align:-6px;color:#a3e635"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7 21 7.8v8.4l-9 5.1-9-5.1V7.8Z"/><path d="M3.2 7.9 12 13l8.8-5.1M12 13v8.2"/></svg></span> 3D Model Viewer</h2>
     <p class="sub">Open a GLB, glTF, OBJ or STL model in your browser — drag to rotate, scroll or pinch to zoom. Nothing is uploaded.</p>
     <div class="code-panel" style="padding:16px">
-      <div id="viewerMount" style="height:min(62vh,560px);border-radius:16px;overflow:hidden;background:#0a0f0a">
+      <div id="viewerMount" style="height:min(62vh,560px);border-radius:16px;overflow:hidden;background:#e7eee7">
         <div style="position:absolute;right:12px;bottom:12px;z-index:5;display:grid;grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px);gap:4px">
           <span></span><button type="button" class="btn btn-ghost rot-btn" data-rot="up" aria-label="Rotate up" style="padding:0;display:flex;align-items:center;justify-content:center;line-height:1;text-align:center">▲</button><span></span>
           <button type="button" class="btn btn-ghost rot-btn" data-rot="left" aria-label="Rotate left" style="padding:0;display:flex;align-items:center;justify-content:center;line-height:1;text-align:center">◀</button><span></span><button type="button" class="btn btn-ghost rot-btn" data-rot="right" aria-label="Rotate right" style="padding:0;display:flex;align-items:center;justify-content:center;line-height:1;text-align:center">▶</button>
@@ -285,8 +285,8 @@
         <button class="btn btn-ghost" id="viewerSample" type="button">Cone</button>
         <button class="btn btn-ghost" id="viewerReset" type="button">Reset view</button>
       </div>
-      <label style="display:flex;justify-content:center;align-items:center;gap:16px;padding:14px;border:1px solid rgba(255,255,255,.18);border-radius:999px;margin-bottom:12px">Model colour <input id="modelColour" type="color" value="#2ee66b" style="width:64px;height:34px;border:0;background:none;cursor:pointer"></label>
-      <label style="display:flex;justify-content:center;align-items:center;gap:16px;padding:14px;border:1px solid rgba(255,255,255,.18);border-radius:999px;margin-bottom:14px">Background <input id="viewerBackground" type="color" value="#0a0f0a" style="width:64px;height:34px;border:0;background:none;cursor:pointer"></label>
+      <label style="display:flex;justify-content:center;align-items:center;gap:16px;padding:14px;border:1px solid rgba(255,255,255,.18);border-radius:999px;margin-bottom:12px">Model colour <input id="modelColour" type="color" value="#97db84" style="width:64px;height:34px;border:0;background:none;cursor:pointer"></label>
+      <label style="display:flex;justify-content:center;align-items:center;gap:16px;padding:14px;border:1px solid rgba(255,255,255,.18);border-radius:999px;margin-bottom:14px">Background <input id="viewerBackground" type="color" value="#e7eee7" style="width:64px;height:34px;border:0;background:none;cursor:pointer"></label>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px">
         <button class="btn btn-lime" id="viewerRotate" type="button" aria-pressed="true">Auto-rotate</button>
         <button class="btn btn-lime" id="viewerWireframe" type="button" aria-pressed="true">Wireframe</button>
@@ -296,14 +296,14 @@
       <h3 style="margin:22px 0 6px">Model gallery</h3>
       <p style="opacity:.8;margin:0 0 12px">Tap a model to load it in the viewer above.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn btn-ghost gallery-model" type="button" data-file="models/Alex-Collins-Mounts-2026.stl" data-name="Alex Collins Mounts 2026">Alex Collins Mounts 2026</button>
+        <button class="btn btn-ghost gallery-model" type="button" data-file="models/Alex-Collins-Mounts-2026.stl" data-name="Wall Mounts">Wall Mounts</button>
         <button class="btn btn-ghost gallery-model" type="button" data-file="models/Cone.stl" data-name="Cone">Cone</button>
         <button class="btn btn-ghost gallery-model" type="button" data-file="models/ESP32_Full1.stl" data-name="ESP32 Full1">ESP32 Full1</button>
         <button class="btn btn-ghost gallery-model" type="button" data-file="models/GreenLantern.stl" data-name="GreenLantern">GreenLantern</button>
         <button class="btn btn-ghost gallery-model" type="button" data-file="models/IkeaClothesRail.stl" data-name="IkeaClothesRail">IkeaClothesRail</button>
         <button class="btn btn-ghost gallery-model" type="button" data-file="models/Card Wand.stl" data-name="Card Wand">Card Wand</button>
         <button class="btn btn-ghost gallery-model" type="button" data-file="models/DartBoard Halo Light.stl" data-name="DartBoard Halo Light">DartBoard Halo Light</button>
-        <button class="btn btn-ghost gallery-model" type="button" data-file="models/DavidOsman Box.stl" data-name="DavidOsman Box">DavidOsman Box</button>
+        <button class="btn btn-ghost gallery-model" type="button" data-file="models/DavidOsman Box.stl" data-name="Cash Tray">Cash Tray</button>
         <button class="btn btn-ghost gallery-model" type="button" data-file="models/PadelRacket Adidas.stl" data-name="PadelRacket Adidas">PadelRacket Adidas</button>
         <button class="btn btn-ghost gallery-model" type="button" data-file="models/Padelab Racket Holder.stl" data-name="Padelab Racket Holder">Padelab Racket Holder</button>
         <button class="btn btn-ghost gallery-model" type="button" data-file="models/PubTap - CraftyPint.stl" data-name="PubTap - CraftyPint">PubTap - CraftyPint</button>
@@ -683,7 +683,7 @@ import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 const mount=document.getElementById('viewerMount'), status=document.getElementById('viewerStatus');
 const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2)); mount.appendChild(renderer.domElement);
-const scene=new THREE.Scene(); scene.background=new THREE.Color(0x0a0f0a);
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0xe7eee7);
 const camera=new THREE.PerspectiveCamera(45,1,0.1,1000); camera.position.set(3.2,2.2,4.2);
 const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true; controls.autoRotate=true; controls.autoRotateSpeed=2;
 scene.add(new THREE.HemisphereLight(0xffffff,0x1a331a,1.6));
@@ -724,7 +724,7 @@ function frame(obj){const box=new THREE.Box3().setFromObject(obj),c=box.getCente
 async function load(file){const ext=file.name.split('.').pop().toLowerCase(),url=URL.createObjectURL(file);try{let obj;
  if(ext==='glb'||ext==='gltf') obj=(await new GLTFLoader().loadAsync(url)).scene;
  else if(ext==='obj') obj=await new OBJLoader().loadAsync(url);
- else if(ext==='stl'){const g=await new STLLoader().loadAsync(url);obj=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x2ee66b,roughness:0.4}));}
+ else if(ext==='stl'){const g=await new STLLoader().loadAsync(url);obj=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x97db84,roughness:0.4}));}
  else throw new Error('Use a GLB, glTF, OBJ or STL file.');
  scene.remove(model); model=obj; scene.add(model); frame(model); updateStats(file.name);
 }catch(e){status.textContent='Could not open that model: '+e.message;}finally{URL.revokeObjectURL(url);}}
