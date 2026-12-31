@@ -688,6 +688,7 @@ const camera=new THREE.PerspectiveCamera(45,1,0.1,1000); camera.position.set(3.2
 const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true; controls.autoRotate=true; controls.autoRotateSpeed=2;
 scene.add(new THREE.HemisphereLight(0xffffff,0x1a331a,1.6));
 const key=new THREE.DirectionalLight(0xffffff,2.2); key.position.set(4,6,5); scene.add(key);
+const fill=new THREE.DirectionalLight(0xffffff,0.9); fill.position.set(0,1.5,8); scene.add(fill);
 const grid=new THREE.GridHelper(8,16,0x2ee66b,0x1d3a24); grid.visible=false; scene.add(grid);
 let model=new THREE.Group(); scene.add(model);
 function resize(){const w=mount.clientWidth,h=mount.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
