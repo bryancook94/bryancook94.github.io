@@ -18,5 +18,29 @@
   {
     "name": "IkeaClothesRail",
     "file": "models/IkeaClothesRail.stl"
+  },
+  {
+    "name": "Card Wand",
+    "file": "models/Card Wand.stl"
+  },
+  {
+    "name": "DartBoard Halo Light",
+    "file": "models/DartBoard Halo Light.stl"
+  },
+  {
+    "name": "DavidOsman Box",
+    "file": "models/DavidOsman Box.stl"
+  },
+  {
+    "name": "PadelRacket Adidas",
+    "file": "models/PadelRacket Adidas.stl"
+  },
+  {
+    "name": "Padelab Racket Holder",
+    "file": "models/Padelab Racket Holder.stl"
+  },
+  {
+    "name": "PubTap - CraftyPint",
+    "file": "models/PubTap - CraftyPint.stl"
   }
 ]
