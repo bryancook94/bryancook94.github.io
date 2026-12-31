@@ -602,7 +602,7 @@ resetSections();setMode('draw');
   var life = {
     fullname:"Bryan Cook", job:"Solutions Engineer",
     technologies:["React","Redux","JavaScript","CSS","MySQL","AWS","Node.js","Puppeteer","git"],
-    hobbies:["scootering","tennis","cycling"],
+    hobbies:["Scootering","Tennis","Cycling"],
     interests:["Marvel","DC","chicken","cats","beagles","metal"],
     FavouriteBands:["Parkway Drive","Blink-182","Venues","Wednesday 13"]
   };
@@ -647,7 +647,7 @@ resetSections();setMode('draw');
   var timer=null;
   function runOutput(){
     var age=new Date().getFullYear()-1994;
-    return "> myLife.age() → "+age+"\n> myLife.sleep() → \"404 not found\"\n> myLife.debug() → \"works on my machine\"\n> coffee: required ☕  bugs: it's a feature\n> hobbies: "+life.hobbies.join(", ")+"\n> interests: "+life.interests.join(", ");
+    return "> myLife.age() → "+age+"\n> myLife.sleep() → \"404 not found\"\n> myLife.debug() → \"works on my machine\"\n> bugs: it's a feature\n> hobbies: "+life.hobbies.join(", ")+"\n> interests: "+life.interests.join(", ");
   }
   function typeLines(done){
     lines=buildLines();
