@@ -601,10 +601,10 @@ resetSections();setMode('draw');
   /* ---- myLife code panel ---- */
   var life = {
     fullname:"Bryan Cook", job:"Solutions Engineer",
-    technologies:["React","Redux","JavaScript","CSS","MySQL","AWS","Node.js","Puppeteer","git"],
+    technologies:["JavaScript","CSS","MySQL","AWS","Node.js","Puppeteer","git","FreeCAD","Blender"],
     hobbies:["Scootering","Tennis","Cycling"],
     interests:["Marvel","DC","chicken","cats","beagles","metal"],
-    FavouriteBands:["Parkway Drive","Blink-182","Venues","Wednesday 13"]
+    music:["Parkway Drive","Blink-182","Venues","Wednesday 13"]
   };
   function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
   function arrHtml(key,items,perLine){
@@ -629,15 +629,15 @@ resetSections();setMode('draw');
     '  <span class="p">"isTinkering"</span>: <span class="k">true</span>,',
     '  <span class="p">"sleep"</span>: <span class="k">function</span>() { <span class="k">return</span> <span class="s">"404 not found"</span> },',
     '  <span class="p">"debug"</span>: <span class="k">function</span>() { <span class="k">return</span> <span class="s">"works on my machine"</span> },',
-    '  <span class="p">"technologies"</span>: [<span class="s">"React"</span>, <span class="s">"Redux"</span>, <span class="s">"JavaScript"</span>,',
-    '    <span class="s">"CSS"</span>, <span class="s">"MySQL"</span>,',
-    '    <span class="s">"AWS"</span>, <span class="s">"Node.js"</span>, <span class="s">"Puppeteer"</span>, <span class="s">"git"</span>],',
+    '  <span class="p">"technologies"</span>: [<span class="s">"JavaScript"</span>, <span class="s">"CSS"</span>, <span class="s">"MySQL"</span>,',
+    '    <span class="s">"AWS"</span>, <span class="s">"Node.js"</span>, <span class="s">"Puppeteer"</span>, <span class="s">"git"</span>,',
+    '    <span class="s">"FreeCAD"</span>, <span class="s">"Blender"</span>],',
     '  <span class="p">"hobbies"</span>: ['
     ];
     L=L.concat(arrHtml("hobbies",life.hobbies,3));
     L.push('  ],','  <span class="p">"interests"</span>: [');
     L=L.concat(arrHtml("interests",life.interests,3));
-    L.push('  ],','  <span class="p">"FavouriteBands"</span>: [<span class="s">"Parkway Drive"</span>,',
+    L.push('  ],','  <span class="p">"music"</span>: [<span class="s">"Parkway Drive"</span>,',
     '    <span class="s">"Blink-182"</span>, <span class="s">"Venues"</span>, <span class="s">"Wednesday 13"</span>]','};');
     return L;
   }
